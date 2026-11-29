@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="WebAhmet ile modern, hızlı ve profesyonel web siteleri. İşletmenizi dijital dünyaya taşıyın.">
+<title>WebAhmet | Dijital Dünyada Fark Yarat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080d1c;
+  --panel:#101a30;
+  --blue:#2684ff;
+  --cyan:#35d8ff;
+  --white:#f5f8ff;
+  --muted:#9baac4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1140px,90%);margin:auto}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,28,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.3px}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{font-size:13px;color:#c4cee0;transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.navbtn,.primary{
+  background:linear-gradient(110deg,var(--blue),#05bde9);
+  color:white!important;border:0;border-radius:10px;
+  padding:13px 19px;font-weight:700;cursor:pointer;
+  box-shadow:0 7px 25px rgba(38,132,255,.22);
+  transition:.25s;
+}
+.navbtn:hover,.primary:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{
+  position:relative;min-height:640px;
+  display:flex;align-items:center;
+  overflow:hidden;padding:90px 0;
+}
+.hero:before{
+  content:"";position:absolute;width:600px;height:600px;
+  border-radius:50%;background:#1265f5;
+  filter:blur(180px);opacity:.22;right:-180px;top:-130px;
+}
+.hero:after{
+  content:"";position:absolute;width:350px;height:350px;
+  border-radius:50%;background:#00c8ec;
+  filter:blur(160px);opacity:.12;left:-180px;bottom:-130px;
+}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.tag{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#8de9ff;background:rgba(53,216,255,.08);
+  border:1px solid rgba(53,216,255,.22);
+  border-radius:30px;padding:9px 15px;font-size:12px;
+  margin-bottom:27px;
+}
+.tag i{width:7px;height:7px;background:#35d8ff;border-radius:50%;box-shadow:0 0 12px #35d8ff}
+h1{font-size:clamp(43px,7vw,76px);line-height:1.08;letter-spacing:-3.8px;font-weight:900}
+.gradient{
+  background:linear-gradient(100deg,#39d8ff,#3984ff,#a18cff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{font-size:17px;line-height:1.9;color:var(--muted);max-width:610px;margin:25px 0 32px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.secondary{
+  padding:13px 20px;border:1px solid #34435e;
+  border-radius:10px;color:white;font-weight:600;
+  transition:.2s;
+}
+.secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+.stats{
+  display:flex;gap:50px;margin-top:65px;flex-wrap:wrap
+}
+.stat strong{font-size:25px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+section{padding:90px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 45px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800;text-transform:uppercase;margin-bottom:13px}
+.section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px}
+.section-head p{color:var(--muted);line-height:1.8;margin-top:14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:linear-gradient(145deg,#121e35,#0d1629);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:17px;padding:27px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(53,216,255,.4)}
+.card-icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:13px;background:rgba(38,132,255,.14);
+  color:var(--cyan);font-size:23px;margin-bottom:20px;
+}
+.card h3{font-size:18px;margin-bottom:12px}
+.card p{font-size:13px;color:var(--muted);line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-visual{
+  min-height:350px;border-radius:24px;
+  background:radial-gradient(circle at 50% 45%,#174a91,#101a30 65%);
+  border:1px solid #263d62;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+}
+.about-logo{font-size:53px;font-weight:900;letter-spacing:-4px}
+.about-logo span{color:var(--cyan)}
+.about-orbit{
+  position:absolute;width:260px;height:260px;
+  border:1px solid rgba(53,216,255,.25);border-radius:50%;
+}
+.about-orbit.two{width:350px;height:350px}
+.about-copy h2{font-size:37px;letter-spacing:-1.5px;margin-bottom:20px}
+.about-copy p{color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:15px}
+.check{color:var(--cyan);margin-right:9px}
+.feature-list{list-style:none;display:grid;gap:14px;margin-top:24px;font-size:14px}
+.packages{grid-template-columns:repeat(3,1fr);align-items:stretch}
+.package{display:flex;flex-direction:column}
+.package.popular{border-color:var(--blue);box-shadow:0 0 35px rgba(38,132,255,.13)}
+.popular-label{
+  position:absolute;right:15px;top:15px;
+  background:#1677e8;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800
+}
+.price{font-size:29px;font-weight:900;margin:14px 0 5px}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.package ul{list-style:none;margin:22px 0 28px;display:grid;gap:13px;flex:1}
+.package li{font-size:13px;color:#c6d1e5}
+.package li:before{content:"✓";color:var(--cyan);margin-right:9px;font-weight:900}
+.package .primary{display:block;text-align:center}
+.work-card{padding:0;overflow:hidden}
+.work-art{
+  height:190px;display:grid;place-items:center;
+  font-size:28px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,#163b73,#101a30);
+}
+.work-art.two{background:linear-gradient(135deg,#56367e,#17182f)}
+.work-art.three{background:linear-gradient(135deg,#12615d,#101c30)}
+.work-info{padding:22px}
+.work-info span{font-size:11px;color:var(--cyan)}
+.work-info h3{margin:9px 0}
+.work-info p{font-size:12px;color:var(--muted);line-height:1.7}
+.ad-area{
+  border:1px dashed rgba(53,216,255,.4);
+  background:linear-gradient(110deg,rgba(38,132,255,.09),rgba(53,216,255,.04));
+  border-radius:20px;padding:36px;text-align:center;
+}
+.ad-area h3{font-size:22px;margin-bottom:10px}
+.ad-area p{font-size:13px;color:var(--muted);line-height:1.8}
+.ad-label{font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:12px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}
+.contact-info h3{font-size:25px;margin-bottom:15px}
+.contact-info p{font-size:14px;color:var(--muted);line-height:1.9}
+.contact-item{
+  margin-top:20px;padding:17px;border-radius:12px;
+  background:#111d32;border:1px solid rgba(255,255,255,.07);
+  font-size:13px;color:#dce8f9;
+}
+.form{display:grid;gap:14px}
+.form input,.form select,.form textarea{
+  width:100%;padding:15px;background:#0b1427;
+  color:white;border:1px solid #273852;border-radius:10px;
+  outline:none;font:inherit;font-size:13px;
+}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--cyan)}
+.form textarea{min-height:120px;resize:vertical}
+.form select option{background:#101a30}
+.form .primary{width:100%}
+.form-note{font-size:11px;color:var(--muted);line-height:1.6}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:12px;color:var(--muted)}
+footer .logo{font-size:21px}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+#top{
+ position:fixed;right:20px;bottom:20px;z-index:50;
+ border:0;background:#1677e8;color:white;
+ width:43px;height:43px;border-radius:50%;font-size:20px;
+ cursor:pointer;display:none;
+}
+@media(max-width:850px){
+ .navlinks{
+  display:none;position:absolute;top:76px;left:0;width:100%;
+  background:#0b1427;padding:25px;flex-direction:column;
+  align-items:stretch;border-bottom:1px solid #26344c;
+ }
+ .navlinks.open{display:flex}
+ .menu-btn{display:block}
+ .navbtn{display:none}
+ .grid,.packages{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr;gap:30px}
+ .about-visual{min-height:270px}
+ .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ section{padding:70px 0}
+ .hero{min-height:570px;padding:75px 0}
+ h1{letter-spacing:-2.4px}
+ .hero p{font-size:15px}
+ .stats{gap:25px;margin-top:48px}
+ .grid,.packages{grid-template-columns:1fr}
+ .card{padding:23px}
+ .section-head{margin-bottom:32px}
+ .about-copy h2{font-size:30px}
+ .ad-area{padding:27px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">Web<span>Ahmet</span>.</a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Ana Sayfa</a>
+   <a href="#about">Hakkımızda</a>
+   <a href="#services">Hizmetler</a>
+   <a href="#packages">Paketler</a>
+   <a href="#works">Çalışmalar</a>
+   <a href="#contact">İletişim</a>
+  </nav>
+  <a href="#contact" class="navbtn">Proje Başlat ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="tag"><i></i> DİJİTAL DÜNYADA YENİ BİR BAŞLANGIÇ</div>
+   <h1>Markanı dijitalde<br><span class="gradient">bir adım öne taşı.</span></h1>
+   <p>
+    İşletmen için modern, hızlı ve etkileyici web siteleri.
+    Fikirlerini dijital dünyada güçlü bir deneyime dönüştürelim.
+   </p>
+   <div class="actions">
+    <a href="#contact" class="primary">Hemen Proje Başlat ↗</a>
+    <a href="#works" class="secondary">Çalışmaları İncele</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong>7/24</strong><span>Dijital erişim</span></div>
+    <div class="stat"><strong>%100</strong><span>Mobil uyumlu tasarım</span></div>
+    <div class="stat"><strong>∞</strong><span>Yeni fikirler</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-visual reveal">
+   <div class="about-orbit"></div>
+   <div class="about-orbit two"></div>
+   <div class="about-logo">Web<span>Ahmet</span>.</div>
+  </div>
+  <div class="about-copy reveal">
+   <div class="eyebrow">BİZ KİMİZ?</div>
+   <h2>Dijitalde güçlü bir <span class="gradient">iz bırak.</span></h2>
+   <p>
+    WebAhmet, markaların ve işletmelerin internette profesyonel
+    bir görünüm kazanmasına yardımcı olmak için oluşturulmuş
+    kişisel web tasarım markasıdır.
+   </p>
+   <p>
+    Amacımız yalnızca güzel görünen değil, ziyaretçilerine güven
+    veren ve ihtiyaçlarına cevap sunan web siteleri hazırlamak.
+   </p>
+   <ul class="feature-list">
+    <li><span class="check">✦</span> Modern ve özgün tasarım</li>
+    <li><span class="check">✦</span> Telefon ve bilgisayar uyumu</li>
+    <li><span class="check">✦</span> Hızlı ve kullanıcı dostu deneyim</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">NELER YAPIYORUZ?</div>
+   <h2>İhtiyacın olan dijital <span class="gradient">çözümler</span></h2>
+   <p>İşletmeni ve projeni internette daha güçlü gösterecek tasarım hizmetleri.</p>
+  </div>
+  <div class="grid">
+   <article class="card reveal">
+    <div class="card-icon">✦</div>
+    <h3>Kurumsal Web Tasarım</h3>
+    <p>Markanı en iyi şekilde yansıtan, profesyonel ve güven veren kurumsal web siteleri.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">▣</div>
+    <h3>İşletme Web Siteleri</h3>
+    <p>Mağaza, restoran, hizmet ve yerel işletmeler için modern internet siteleri.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">⌘</div>
+    <h3>Kişisel Web Siteleri</h3>
+    <p>Kendini, çalışmalarını ve yeteneklerini tanıtabileceğin kişisel web sayfaları.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">◈</div>
+    <h3>Landing Page</h3>
+    <p>Bir ürün, kampanya veya hizmet için dikkat çekici tanıtım sayfaları.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">◎</div>
+    <h3>Mobil Uyumlu Tasarım</h3>
+    <p>Her ekran boyutunda rahat kullanılan, modern ve responsive tasarımlar.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">↗</div>
+    <h3>Web Sitesi Yenileme</h3>
+    <p>Eski web sitelerini daha modern, kullanışlı ve etkileyici hale getirme.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="packages">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">WEB SİTESİ PAKETLERİ</div>
+   <h2>Sana uygun <span class="gradient">paketi seç.</span></h2>
+   <p>İhtiyacına göre bir başlangıç noktası belirle. Kesin fiyat proje detaylarına göre teklif edilir.</p>
+  </div>
+  <div class="grid packages">
+   <article class="card package reveal">
+    <h3>Başlangıç</h3>
+    <p>Kişisel tanıtım ve küçük projeler için.</p>
+    <div class="price">Teklif Al <small>/ projeye özel</small></div>
+    <ul>
+     <li>Tek sayfalı web sitesi</li>
+     <li>Mobil uyumlu tasarım</li>
+     <li>Hakkımızda ve iletişim alanı</li>
+     <li>Temel görsel düzenleme</li>
+     <li>Yayınlama desteği</li>
+    </ul>
+    <a class="primary" href="#contact">Bu Paketi Seç</a>
+   </article>
+   <article class="card package popular reveal">
+    <div class="popular-label">POPÜLER</div>
+    <h3>Profesyonel</h3>
+    <p>İşletmesini büyütmek isteyenler için.</p>
+    <div class="price">Teklif Al <small>/ projeye özel</small></div>
+    <ul>
+     <li>Çok bölümlü web sitesi</li>
+     <li>Özel tasarım görünümü</li>
+     <li>Hizmet ve ürün alanları</li>
+     <li>İletişim ve başvuru formu</li>
+     <li>Mobil uyumluluk</li>
+     <li>Yayınlama desteği</li>
+    </ul>
+    <a class="primary" href="#contact">Bu Paketi Seç</a>
+   </article>
+   <article class="card package reveal">
+    <h3>Premium</h3>
+    <p>Özel ihtiyaçları olan markalar için.</p>
+    <div class="price">Teklif Al <small>/ projeye özel</small></div>
+    <ul>
+     <li>Projeye özel sayfa yapısı</li>
+     <li>Gelişmiş görsel tasarım</li>
+     <li>Özel bölümler ve etkileşimler</li>
+     <li>İhtiyaca özel özellikler</li>
+     <li>Mobil ve masaüstü uyumu</li>
+     <li>Yayınlama desteği</li>
+    </ul>
+    <a class="primary" href="#contact">Bu Paketi Seç</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="works">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">ÖRNEK ÇALIŞMALAR</div>
+   <h2>Fikirler dijital <span class="gradient">tasarıma dönüşür.</span></h2>
+   <p>Burada kendi projelerini ve tamamladığın web sitelerini sergileyebilirsin.</p>
+  </div>
+  <div class="grid">
+   <article class="card work-card reveal">
+    <div class="work-art">BUSINESS<span class="gradient">.</span></div>
+    <div class="work-info">
+     <span>ÖRNEK TASARIM</span>
+     <h3>Kurumsal Web Sitesi</h3>
+     <p>Şirketler için modern ve güven veren internet sitesi konsepti.</p>
+    </div>
+   </article>
+   <article class="card work-card reveal">
+    <div class="work-art two">CREATIVE<span class="gradient">.</span></div>
+    <div class="work-info">
+     <span>ÖRNEK TASARIM</span>
+     <h3>Kişisel Portfolyo</h3>
+     <p>Yetenekleri ve çalışmaları ön plana çıkaran kişisel sayfa konsepti.</p>
+    </div>
+   </article>
+   <article class="card work-card reveal">
+    <div class="work-art three">DIGITAL<span class="gradient">.</span></div>
+    <div class="work-info">
+     <span>ÖRNEK TASARIM</span>
+     <h3>Ürün Tanıtım Sayfası</h3>
+     <p>Bir ürünü ve hizmeti etkileyici şekilde tanıtan sayfa konsepti.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="advert">
+ <div class="container">
+  <div class="ad-area reveal">
+   <div class="ad-label">WEB AHMET • REKLAM ALANI</div>
+   <h3>Kendi reklam alanın burada!</h3>
+   <p>Kampanyalarını, yeni hizmetlerini, özel duyurularını ve iş birliklerini<br>bu alanda ziyaretçilerine gösterebilirsin.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">BİRLİKTE BAŞLAYALIM</div>
+   <h2>Projen için ilk <span class="gradient">adımı at.</span></h2>
+   <p>Nasıl bir web sitesi istediğini anlat. İhtiyacını birlikte değerlendirelim.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info reveal">
+    <h3>Bir fikrin mi var?</h3>
+    <p>İşletmen, markan veya kişisel projen için sana uygun bir web sitesi hazırlayalım.</p>
+    <div class="contact-item">✉️ &nbsp; Web sitesi proje başvurusu</div>
+    <div class="contact-item">⚡ &nbsp; Hızlı ve kolay iletişim</div>
+    <div class="contact-item">🌐 &nbsp; Dijitalde profesyonel görünüm</div>
+   </div>
+   <form class="card form reveal" id="projectForm">
+    <input name="name" placeholder="Adın ve soyadın" required>
+    <input name="business" placeholder="İşletme veya marka adı">
+    <input name="email" type="email" placeholder="E-posta adresin" required>
+    <select name="package" required>
+     <option value="">İlgilendiğin paketi seç</option>
+     <option>Başlangıç</option>
+     <option>Profesyonel</option>
+     <option>Premium</option>
+     <option>Henüz karar vermedim</option>
+    </select>
+    <textarea name="message" placeholder="Nasıl bir web sitesi istiyorsun? Projenden bahset..." required></textarea>
+    <button class="primary" type="submit">Başvuruyu WhatsApp ile Gönder ↗</button>
+    <p class="form-note">Gönder butonu WhatsApp üzerinden başvuru mesajı oluşturur. Mesajı göndermeden önce kontrol edebilirsin.</p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-row">
+  <a href="#home" class="logo">Web<span>Ahmet</span>.</a>
+  <p>© <span id="year"></span> WebAhmet. Tüm hakları saklıdır.</p>
+  <p>Modern fikirler. Güçlü dijital deneyimler.</p>
+ </div>
+</footer>
+
+<button id="top" aria-label="Yukarı çık">↑</button>
+
+<script>
+// WHATSAPP NUMARANI BURAYA YAZ.
+// Örnek: 905551112233 (başında + olmadan)
+const WHATSAPP_NUMBER = "905XXXXXXXXX";
+
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+  menuBtn.textContent = navlinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    navlinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const topBtn = document.getElementById("top");
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+topBtn.addEventListener("click", () => {
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+document.getElementById("projectForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  if(WHATSAPP_NUMBER.includes("X")){
+    alert("Başvuruları WhatsApp üzerinden alabilmek için kodun sonundaki WHATSAPP_NUMBER alanına kendi numaranı yazmalısın.");
+    return;
+  }
+
+  const data = new FormData(this);
+  const message =
+`WEB AHMET - YENİ PROJE BAŞVURUSU
+
+Ad Soyad: ${data.get("name")}
+İşletme / Marka: ${data.get("business") || "Belirtilmedi"}
+E-posta: ${data.get("email")}
+Paket: ${data.get("package")}
+
+Proje Detayı:
+${data.get("message")}`;
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+});
+</script>
+</body>
+</html>
