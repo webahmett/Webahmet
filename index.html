@@ -1,4 +1,4 @@
-
+o
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -543,6 +543,157 @@ ${data.get("message")}`;
 
   const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
   window.open(url, "_blank");
+});
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>WebAhmet | Dijital Dünyan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#080817;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+body:before,body:after{
+content:"";position:fixed;width:350px;height:350px;
+border-radius:50%;filter:blur(110px);
+opacity:.35;z-index:-1;animation:float 9s infinite alternate;
+}
+body:before{background:#713bff;top:-100px;left:-100px}
+body:after{background:#00d9ff;bottom:-100px;right:-100px;animation-delay:2s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:24px 8%;border-bottom:1px solid #ffffff15;
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#00d9ff}
+nav a{color:#bbb;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#00d9ff}
+.hero{
+min-height:75vh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;padding:30px 20px;
+animation:enter 1.2s ease;
+}
+@keyframes enter{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.tag{border:1px solid #00d9ff66;color:#00d9ff;padding:9px 17px;border-radius:30px;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(45px,9vw,85px);font-weight:800;letter-spacing:-3px}
+h1 span{
+background:linear-gradient(90deg,#00d9ff,#a36aff);
+-webkit-background-clip:text;color:transparent;
+}
+.hero p{color:#aaa;margin-top:20px;max-width:520px;line-height:1.8}
+.btn{
+display:inline-block;margin-top:30px;padding:14px 27px;
+background:linear-gradient(90deg,#713bff,#00bfff);
+border-radius:12px;color:white;text-decoration:none;font-weight:bold;
+transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #713bff66}
+.music{
+width:min(90%,380px);margin:0 auto 60px;padding:25px;
+background:#ffffff0b;border:1px solid #ffffff20;
+border-radius:20px;text-align:center;backdrop-filter:blur(15px);
+}
+.music h2{font-size:18px;margin-bottom:8px}
+.music p{color:#999;font-size:13px;margin-bottom:20px}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px}
+button{
+border:0;border-radius:50%;width:48px;height:48px;
+background:linear-gradient(135deg,#713bff,#00cfff);
+color:white;font-size:20px;cursor:pointer;
+}
+input[type=range]{width:100px;accent-color:#00d9ff}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #ffffff15;font-size:13px}
+@media(max-width:600px){
+header{padding:20px 5%;flex-direction:column;gap:15px}
+nav a{margin:0 9px}
+h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Web<span>Ahmet</span>.</div>
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#muzik">Müzik</a>
+<a href="#iletisim">İletişim</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="anasayfa">
+<div class="tag">✦ YENİ NESİL DİJİTAL DENEYİM</div>
+<h1>Merhaba,<br><span>WebAhmet'e</span></h1>
+<p>Dijital dünyaya açılan kapın. Modern tasarım, güçlü fikirler ve yaratıcı dokunuşlar tek bir yerde.</p>
+<a href="#muzik" class="btn">Keşfet →</a>
+</section>
+
+<section class="music" id="muzik">
+<h2>🎧 Müzik Köşesi</h2>
+<p>Biraz müzik, biraz teknoloji.</p>
+<audio id="audio" preload="none"></audio>
+<div class="controls">
+<button id="play" aria-label="Müziği oynat">▶</button>
+</div>
+<br>
+<div style="display:flex;justify-content:center;align-items:center;gap:10px">
+<span style="font-size:12px">Ses</span>
+<input id="volume" type="range" min="0" max="1" step="0.05" value="0.5">
+</div>
+<p id="status" style="margin-top:15px">Müzik dosyası eklenmeyi bekliyor.</p>
+</section>
+</main>
+
+<footer id="iletisim">
+© 2026 WebAhmet | Tüm hakları saklıdır.
+</footer>
+
+<script>
+const audio=document.getElementById("audio");
+const play=document.getElementById("play");
+const volume=document.getElementById("volume");
+const status=document.getElementById("status");
+
+// Müzik dosyanın bağlantısını buraya ekle.
+audio.src="muzik.mp3";
+audio.volume=0.5;
+
+play.addEventListener("click",async()=>{
+if(audio.paused){
+try{
+await audio.play();
+play.textContent="Ⅱ";
+status.textContent="Şimdi çalıyor 🎵";
+}catch(e){
+status.textContent="Müzik dosyasını kontrol et.";
+}
+}else{
+audio.pause();
+play.textContent="▶";
+status.textContent="Müzik duraklatıldı.";
+}
+});
+
+volume.addEventListener("input",()=>{
+audio.volume=Number(volume.value);
+});
+
+audio.addEventListener("ended",()=>{
+play.textContent="▶";
+status.textContent="Müzik sona erdi.";
 });
 </script>
 </body>
