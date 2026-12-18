@@ -80,10 +80,10 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .feature-icon{font-size:48px;color:#65e6ff;text-shadow:0 0 25px #168cff}.feature-panel h3{font-size:18px;margin:14px 0 6px}.feature-panel p{font-size:12px;line-height:1.7;color:#a4c3dc;max-width:440px}.coming-tag{margin-top:12px;border:1px solid #32759a;border-radius:99px;padding:8px 12px;font-size:9px;letter-spacing:1.5px;color:#7be7ff}
 .assistant-view{display:none}.assistant-view.active{display:flex;animation:pageEnter .55s forwards}
 body.show-assistant .module-hub{display:none}body.show-assistant .assistant-view{display:flex}body.show-assistant .chat{display:block}body.show-assistant .module-page{display:none!important}body.show-assistant .dashboard{display:none!important}
-body.show-house .module-hub,body.show-pc .module-hub,body.show-health .module-hub{display:none}
-body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage{display:block}
-body.show-house #housePage.visible,body.show-pc #pcPage.visible,body.show-health #healthPage.visible{animation:pageEnter .55s forwards}
-body.show-house .hero,body.show-pc .hero,body.show-health .hero,body.show-house .chat,body.show-pc .chat,body.show-health .chat{display:none}
+body.show-house .module-hub,body.show-pc .module-hub,body.show-health .module-hub,body.show-finance .module-hub{display:none}
+body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage,body.show-finance #financePage{display:block}
+body.show-house #housePage.visible,body.show-pc #pcPage.visible,body.show-health #healthPage.visible,body.show-finance #financePage.visible{animation:pageEnter .55s forwards}
+body.show-house .hero,body.show-pc .hero,body.show-health .hero,body.show-finance .hero,body.show-house .chat,body.show-pc .chat,body.show-health .chat,body.show-finance .chat{display:none}
 body.show-house .dashboard,body.show-pc .dashboard,body.show-health .dashboard{display:none!important}
 body:not(.show-assistant) .chat{display:none}
 body.module-launching .module-card.selected{transform:scale(1.16);opacity:0;filter:blur(5px)}
@@ -319,6 +319,25 @@ body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
   *,*::before,*::after { animation:none!important;transition:none!important; }
 }
 
+
+.finance-launch{width:100%;max-width:440px;margin:0 auto 18px;padding:15px 18px;border:1px solid #2878a9;border-radius:16px;background:linear-gradient(110deg,#0d3151,#0a2340);color:#eaf8ff;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.finance-launch span{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#087cff33;color:#70eaff;font-size:25px;font-weight:900}
+.finance-launch b{font-size:13px;letter-spacing:1px}.finance-launch small{margin-left:auto;color:#9bb7d1;font-size:11px}
+.finance-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.finance-stats article,.finance-form,.finance-list-panel,.finance-report{border:1px solid #245477;border-radius:16px;background:#091c30;padding:14px}
+.finance-stats small{display:block;color:#91b6d2;font-size:9px;letter-spacing:1px}.finance-stats strong{display:block;margin-top:8px;font-size:clamp(18px,4vw,25px);font-variant-numeric:tabular-nums}
+.finance-stats article:nth-child(1) strong{color:#55e5a7}.finance-stats article:nth-child(2) strong{color:#ff8f9b}
+.finance-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.finance-form{display:flex;flex-direction:column;gap:10px}.finance-form h3,.finance-list-panel h3,.finance-report h3{margin:0 0 4px;font-size:14px}
+.finance-form input:not([type=radio]){width:100%;min-width:0;padding:11px;border:1px solid #28516f;border-radius:10px;background:#061525;color:#effaff}
+.finance-types{display:flex;gap:18px;color:#b9d9ec;font-size:12px}.finance-form p{font-size:10px;line-height:1.5;color:#88a8c1;margin:0}
+.finance-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.finance-records{display:flex;flex-direction:column;gap:7px;max-height:310px;overflow:auto}
+.finance-record{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #1d4667;border-radius:11px;font-size:11px}
+.finance-record .record-meta{min-width:0;flex:1}.finance-record small{display:block;color:#88a8c1;margin-top:3px}.finance-record strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.finance-record button{border:0;background:transparent;color:#ff9ba5;padding:5px;cursor:pointer}
+.finance-report{margin-top:12px}.report-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1b3b57;font-size:11px}.report-row:last-child{border:0}
+@media(max-width:650px){.finance-layout{grid-template-columns:1fr}.finance-list-panel{min-height:120px}.finance-launch small{font-size:10px}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -330,6 +349,7 @@ body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
  <button class="module-core" data-open="assistant" type="button"><span class="core-rings"></span><span class="core-star">✳</span><b>ASİSTAN</b><small>NOVA</small></button>
  <div class="orbit-caption">KOMUTA MERKEZİ</div>
 </nav>
+<button class="finance-launch" data-open="finance" type="button"><span>₺</span><b>MUHASEBE</b><small>Gelir · Gider · Raporlar</small></button>
 <section class="module-page" id="housePage" aria-label="Ev haritası">
  <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>EVİM</h2></div><span class="live-dot">● TASARIM</span></div>
  <div class="house-layout">
@@ -413,6 +433,32 @@ body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
  </div>
  <p class="health-disclaimer">Bu ekran takip arayüzüdür; tıbbi tanı koymaz. Ölçüm değerleri yalnızca uyumlu cihazlardan bağlantı ve izin verildiğinde gösterilir.</p>
 </section>
+
+<section class="module-page" id="financePage" aria-label="NOVA muhasebe">
+ <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL FİNANS</span><h2>MUHASEBE</h2></div></div>
+ <div class="finance-stats">
+  <article><small>TOPLAM GELİR</small><strong id="finIncome">₺0,00</strong></article>
+  <article><small>TOPLAM GİDER</small><strong id="finExpense">₺0,00</strong></article>
+  <article><small>KALAN BAKİYE</small><strong id="finBalance">₺0,00</strong></article>
+  <article><small>BU AY HARCAMA</small><strong id="finMonth">₺0,00</strong></article>
+ </div>
+ <div class="finance-layout">
+  <form id="financeForm" class="finance-form">
+   <h3>Yeni kayıt</h3>
+   <div class="finance-types"><label><input type="radio" name="finType" value="income" checked> Gelir</label><label><input type="radio" name="finType" value="expense"> Gider</label></div>
+   <input id="finAmount" type="number" min="0.01" step="0.01" placeholder="Tutar (₺)" required>
+   <input id="finCategory" maxlength="40" placeholder="Kategori (ör. Maaş, yemek)" required>
+   <input id="finNote" maxlength="100" placeholder="Açıklama (isteğe bağlı)">
+   <input id="finDate" type="date" required>
+   <button class="btn primary" type="submit">Kaydı ekle</button>
+   <p>Veriler bu tarayıcıda saklanır. Başka cihazlarla otomatik eşitlenmez.</p>
+  </form>
+  <div class="finance-list-panel"><div class="finance-list-head"><h3>Hareketler</h3><button id="finExport" class="back-module" type="button">CSV indir</button></div><div id="finRecords" class="finance-records"><p>Henüz kayıt yok.</p></div></div>
+ </div>
+ <div class="finance-report"><h3>Harcama özeti</h3><div id="finReport">Henüz gider kaydı bulunmuyor.</div></div>
+ <p class="module-note">NOVA kayıtlarını senin girdiğin tutarlardan hesaplar; banka hesabına erişmez ve otomatik ödeme yapmaz. Önemli mali kayıtların ayrıca yedeğini al.</p>
+</section>
+
 <section class="hero assistant-view" id="assistantPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KOMUTA MERKEZİ</span><h2>ASİSTAN</h2></div></div><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
 <details style="width:min(420px,100%);margin:0 auto 10px;text-align:left"><summary style="cursor:pointer;color:#7da9cc;font-size:11px;list-style:none;text-align:center">＋ Bilgisayar bağlantısı</summary><div class="pair-tools"><input id="pair" type="password" placeholder="Bilgisayar eşleştirme kodu" autocomplete="off" style="min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn">Bağlan</button></div></details><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
 </section>
@@ -426,12 +472,12 @@ const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), hea
 const moduleCards=[...document.querySelectorAll('.orbit-card')];
 const moduleStates=['show-house','show-pc','show-health','show-assistant'];
 function openModule(name,card){
- const allowed=['house','pc','health','assistant'];
+ const allowed=['house','pc','health','finance','assistant'];
  if(!allowed.includes(name))return;
  document.body.classList.remove(...moduleStates,'module-launching');
  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
  moduleCards.forEach(x=>x.classList.remove('selected'));
- const page={house:'housePage',pc:'pcPage',health:'healthPage'}[name];
+ const page={house:'housePage',pc:'pcPage',health:'healthPage',finance:'financePage'}[name];
  if(page){
   document.body.classList.add('show-'+name);
   const target=$(page);
@@ -479,6 +525,7 @@ async function respond(text){
  if(processing)return;
  processing=true;addMessage(text,'user');
  try{
+  const financeReply=financeVoice(text);if(financeReply){addMessage(financeReply,'ai');speak(financeReply);return;}
   const localReply=novaLocalCommand(text);
   if(localReply){addMessage(localReply,'ai');speak(localReply);return;}
   const jokeRequest=/\b(saka yap|bir saka anlat|beni guldur|espri yap)\b/.test(normalizeCommand(text));
