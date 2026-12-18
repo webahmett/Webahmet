@@ -35,7 +35,7 @@ const server=http.createServer(async(req,res)=>{
    if(!message||message.length>5000)return send(res,400,{error:"Mesaj boş veya çok uzun."});
    if(url.pathname==="/api/chat")return send(res,200,{reply:await gemini(message),provider:"gemini"});
    if(url.pathname==="/api/ask"){
-    const p=String(b.provider||"local");
+    const p=String(b.provider||"gemini");
     const reply=p==="chatgpt"?await openai(message):p==="gemini"?await gemini(message):await ollama(message);
     return send(res,200,{reply,provider:p});
    }
