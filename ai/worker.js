@@ -47,7 +47,7 @@ async function readJson(request) {
 
 async function askGemini(message, env) {
   if (!env.GEMINI_API_KEY) throw new Error("Gemini API anahtarı Cloudflare Worker secret olarak eklenmemiş.");
-  const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const prompt = [
     "ZORUNLU DİL: Yalnızca Türkçe yanıt ver. Türkçe karakterleri doğru kullan.",
     "Sen NOVA adlı kişisel asistansın. Sakin, zeki, profesyonel ve doğal konuş. Gerektiğinde kısa yanıt ver.",
@@ -109,7 +109,7 @@ export default {
       return json(request, {
         ok: true,
         service: "NOVA Cloud",
-        model: env.GEMINI_MODEL || "gemini-3.8-flash",
+        model: env.GEMINI_MODEL || "gemini-3.5-flash-lite",
         providers: {
           gemini: Boolean(env.GEMINI_API_KEY),
           search: Boolean(env.BRAVE_SEARCH_API_KEY),
