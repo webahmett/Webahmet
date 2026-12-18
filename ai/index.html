@@ -97,7 +97,17 @@ let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;co
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function addMessage(text,who='ai'){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
 function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=.94;const selected=$("voiceChoice")?.value;const voices=window.speechSynthesis.getVoices();u.voice=voices.find(v=>v.voiceURI===selected)||voices.find(v=>v.lang?.toLowerCase().startsWith("tr"))||null;u.onend=()=>{if(listening&&recognition){try{recognition.start()}catch(e){}}};window.speechSynthesis.speak(u)}
-async function api(path,body){const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-WEBAHMET-TOKEN':sessionStorage.getItem('wa_token')||''},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.error||'İstek başarısız.');return data}
+async function api(path,body){
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-WEBAHMET-TOKEN':sessionStorage.getItem('wa_token')||''},body:JSON.stringify(body)});
+ const type=res.headers.get('content-type')||'';
+ if(!type.toLowerCase().includes('application/json')){
+  const detail=res.status===404?'API adresi bulunamadı.': 'Sunucu JSON yerine web sayfası döndürdü.';
+  throw new Error('NOVA sunucusuna ulaşılamıyor. GitHub Pages yalnızca arayüzü yayınlar; yapay zekâ için bilgisayarda NOVA server.js çalışıyor olmalı. ('+detail+')');
+ }
+ let data;try{data=await res.json()}catch{throw new Error('NOVA sunucusundan geçersiz JSON yanıtı geldi. Sunucuyu yeniden başlatıp tekrar deneyin.')}
+ if(!res.ok)throw new Error(data.error||'İstek başarısız.');
+ return data;
+}
 async function respond(text){if(processing)return;processing=true;addMessage(text,'user');try{const data=await api('/api/ask',{message:text,provider:$('provider').value});addMessage('['+data.provider+'] '+data.reply,'ai');speak(data.reply)}catch(err){const answer=err.message;addMessage(answer,'ai');speak(answer)}finally{processing=false}}
 async function searchWeb(){const q=$('text').value.trim();if(!q){addMessage('Önce aramak istediğin konuyu yaz.');return}processing=true;addMessage('Web araması: '+q,'user');try{const data=await api('/api/search',{message:q});if(!data.results.length){addMessage('Sonuç bulunamadı.','ai')}else{data.results.forEach((x,i)=>addMessage((i+1)+'. '+x.title+'\\n'+x.description+'\\n'+x.url,'ai'))}}catch(e){addMessage(e.message+' İstersen aramayı yeni sekmede açabilirsin: https://www.google.com/search?q='+encodeURIComponent(q),'ai')}finally{processing=false}}
 function loadVoices(){const select=$('voiceChoice');if(!select)return;const current=select.value;const list=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('tr'));select.innerHTML='<option value="">Cihazın varsayılan Türkçe sesi</option>';list.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+(v.default?' · Varsayılan':'');select.appendChild(o)});if([...select.options].some(o=>o.value===current))select.value=current;}if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}$('searchBtn').addEventListener('click',searchWeb);$('draftBtn').addEventListener('click',()=>{const q=$('text').value.trim();if(q)respond('Şu istek için gönderilmeye hazır bir mesaj taslağı yaz. Mesajı gönderme, yalnızca taslak oluştur: '+q);else addMessage('Mesajın kime ve hangi konuda olacağını yaz, senin için taslak hazırlayayım.','ai')});
