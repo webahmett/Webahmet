@@ -50,11 +50,40 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 @media(max-width:520px){.ambient .beam{filter:blur(48px);opacity:.16}.ambient .gridline{background-size:36px 36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.ambient .beam{opacity:.08}}
 
+
+/* Minimal cockpit + cinematic activation */
+.top .brand small,.hero h1,.hero p,.hint,.dashboard,.section-label,.privacy,.foot{display:none!important}
+.status{font-size:0;width:12px;height:12px;padding:0;border:0;background:#173e60;box-shadow:0 0 12px #168cff55}
+.status:before{margin:0;width:7px;height:7px}
+.hero{padding:24px 0 16px;flex:0 0 auto}
+.orb{width:clamp(150px,42vw,210px);height:clamp(150px,42vw,210px);margin-bottom:12px}
+.chat{margin-top:10px}
+.messages:empty{display:none}
+.ambient .gridline{opacity:.08}
+.pair-tools{display:flex;gap:8px;width:min(420px,100%);margin:0 auto 10px}
+.pair-tools input{min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px}
+.boot-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(circle,#0b3760ee 0,#06162bf5 52%,#020812 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility .45s}
+.boot-screen.active{opacity:1;visibility:visible}
+.boot-core{position:relative;width:min(76vw,310px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.boot-core:before,.boot-core:after{content:"";position:absolute;inset:0;border:1px solid #38dfff99;border-radius:50%;box-shadow:0 0 28px #087cff66,inset 0 0 25px #087cff33}
+.boot-core:before{animation:bootSpin 3s linear infinite;border-style:dashed}
+.boot-core:after{inset:13%;border-color:#168cffbb;animation:bootSpin 2s linear infinite reverse}
+.boot-ring{position:absolute;inset:-12%;border:1px solid #37ddeb88;border-radius:50%;animation:bootExpand 1.8s ease-out both}
+.boot-ring:nth-child(2){inset:-25%;animation-delay:.12s}
+.boot-ring:nth-child(3){inset:-38%;animation-delay:.24s}
+.boot-scan{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#37ddeb99 84%,transparent 91%);mask:radial-gradient(circle,transparent 57%,#000 59% 61%,transparent 63%);animation:bootSpin 1.5s linear infinite}
+.boot-word{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:.28em;padding-left:.28em;color:#eafaff;text-shadow:0 0 12px #37ddeb,0 0 36px #087cff;animation:bootText 1.7s ease both}
+.boot-caption{position:absolute;bottom:-22%;width:100%;text-align:center;font-size:10px;letter-spacing:.42em;color:#7beaff;text-shadow:0 0 12px #087cff}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@keyframes bootExpand{0%{transform:scale(.35);opacity:0}35%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+@keyframes bootText{0%{opacity:0;transform:scale(.7);filter:blur(8px)}35%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:520px){.hero{padding-top:14px}.chat{padding:11px}.tools{gap:6px}.tools select{min-width:110px}}
+
 </style></head>
-<body><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
+<body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
 <section class="hero"><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
-<div style="width:min(420px,100%);margin:0 auto 12px;display:flex;gap:8px"><input id="pair" type="password" placeholder="Bilgisayar eşleştirme kodu" autocomplete="off" style="min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn">Bağlan</button></div><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
+<details style="width:min(420px,100%);margin:0 auto 10px;text-align:left"><summary style="cursor:pointer;color:#7da9cc;font-size:11px;list-style:none;text-align:center">＋ Bilgisayar bağlantısı</summary><div class="pair-tools"><input id="pair" type="password" placeholder="Bilgisayar eşleştirme kodu" autocomplete="off" style="min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn">Bağlan</button></div></details><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
 </section>
 <div class="section-label">SİSTEM DURUMU · CANLI PANEL</div><section class="dashboard" aria-label="NOVA sistem modülleri"><article class="tile"><div class="tile-icon">⌘</div><b>BİLGİSAYAR</b><small><i class="tile-dot"></i>Bağlantı bekleniyor</small></article><article class="tile"><div class="tile-icon">▣</div><b>AKILLI EV</b><small><i class="tile-dot"></i>Entegrasyon bekleniyor</small></article><article class="tile"><div class="tile-icon">♡</div><b>NOVA HEALTH</b><small><i class="tile-dot"></i>Saat bağlantısı bekleniyor</small></article><article class="tile"><div class="tile-icon">✧</div><b>YEREL YAPAY ZEKÂ</b><small><i class="tile-dot"></i>Sunucu bekleniyor</small></article></section>
 <section class="chat"><div class="tools"><select id="provider" aria-label="Yapay zekâ seç"><option value="local">NOVA · Ücretsiz yerel yapay zekâ</option></select><select id="voiceChoice" aria-label="Türkçe ses seç"><option value="">Cihazın varsayılan Türkçe sesi</option></select><button id="searchBtn" type="button">⌕ Web ara</button><button id="draftBtn" type="button">✎ Mesaj taslağı</button></div><div id="messages" class="messages"><div class="msg ai">Ben buradayım. “NOVA” diye seslenerek beni uyandırabilirsin. Yerel yapay zekâ sunucusu bağlandığında sorularını bilgisayarında çalışan modele iletebilirim.</div></div><form id="form" class="compose"><input id="text" autocomplete="off" placeholder="Mesajını yaz veya seslen…"><button class="send" type="submit">Gönder</button></form></section>
@@ -64,6 +93,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 <script>
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
 let recognition=null, listening=false, wakeArmed=false, processing=false;
+let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;const el=$('bootScreen');if(!el)return;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1900)}document.addEventListener('pointerdown',playBoot,{once:true,capture:true});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function addMessage(text,who='ai'){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
 function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=.94;const selected=$("voiceChoice")?.value;const voices=window.speechSynthesis.getVoices();u.voice=voices.find(v=>v.voiceURI===selected)||voices.find(v=>v.lang?.toLowerCase().startsWith("tr"))||null;u.onend=()=>{if(listening&&recognition){try{recognition.start()}catch(e){}}};window.speechSynthesis.speak(u)}
