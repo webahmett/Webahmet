@@ -280,6 +280,45 @@ body.show-house #pcPage,body.show-house #healthPage,body.show-pc #housePage,body
 body.show-assistant #assistantPage{display:flex!important}
 body.show-house #assistantPage,body.show-pc #assistantPage,body.show-health #assistantPage{display:none!important}
 body:not(.show-house):not(.show-pc):not(.show-health):not(.show-assistant) #moduleHub{display:grid!important}
+
+/* NOVA v16: low-cost rendering profile to prevent stutter */
+html { scroll-behavior:auto!important; }
+body {
+  background:radial-gradient(ellipse at 50% 0%,#123b60 0,transparent 58%),linear-gradient(145deg,#071426,#0a1d33 60%,#071426)!important;
+  text-rendering:optimizeSpeed;
+}
+body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
+.map-scan,.body-aura,.body-scan-line { display:none!important; }
+*,*::before,*::after {
+  animation:none!important;
+  scroll-behavior:auto!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,.health-metric,
+.health-summary,.chat,.floor-map,.device-panel,.feature-panel,.boot-screen {
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  filter:none!important;
+  box-shadow:0 2px 12px #0003!important;
+}
+.tile,.module-card,.device-pin,.health-point,.btn,.back-module {
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease!important;
+}
+.module-page.visible,.assistant-view.active { animation:none!important;opacity:1!important;transform:none!important; }
+.module-card:before,.module-card:after,.tile:after { display:none!important; }
+@media(max-width:900px) {
+  .shell,.module-page,.health-page { contain:layout style; }
+  .messages { overscroll-behavior:contain; }
+  .floor-map { box-shadow:none!important; }
+}
+@media(max-width:620px) {
+  .module-card { min-height:120px; }
+  .floor-map { min-height:340px; }
+  .body-stage { max-height:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important;transition:none!important; }
+}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
