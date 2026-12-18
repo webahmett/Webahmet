@@ -377,6 +377,37 @@ body:before,body:after,.ambient,.ambient *,.boot-screen,.body-aura,.body-scan-li
 .tile,.module-card,.module-core,.device-pin,.body-card,.health-focus,.health-metric,.health-summary,.chat,.floor-map,.device-panel,.feature-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important}
 .human-outline{filter:none!important}
 @media(max-width:900px){.shell,.module-page,.health-page{contain:layout paint!important}.body-stage{contain:layout paint!important}.messages{overscroll-behavior:contain}}
+
+/* NOVA HOME RESTORE — holographic command screen */
+body{background:#050f20!important;overflow-x:hidden}
+body:before,body:after{display:block!important}
+.ambient{display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;overflow:hidden!important}
+.ambient .beam{display:block!important;filter:blur(58px)!important;opacity:.17!important}
+.ambient .gridline{display:block!important;opacity:.12!important}
+#moduleHub.orbit-hub{display:block!important;position:relative!important;width:min(100%,560px)!important;height:min(67vh,540px)!important;min-height:440px!important;margin:clamp(12px,4vh,36px) auto 18px!important}
+body:not(.show-house):not(.show-pc):not(.show-health):not(.show-finance):not(.show-assistant) #moduleHub{display:block!important}
+.orbit-hub:before{animation:orbitBreath 5s ease-in-out infinite!important}
+.orbit-hub:after{animation:orbitRotate 32s linear infinite!important}
+.orbit-track{animation:orbitRotate 38s linear infinite!important}
+.orbit-track.orbit-two{animation-direction:reverse!important}
+.orbit-card{animation:stationFloat 5s ease-in-out infinite!important;backdrop-filter:blur(12px)!important;box-shadow:inset 0 1px #ffffff12,0 12px 38px #00132966,0 0 24px #087cff22!important}
+.orbit-finance{animation-delay:-.8s!important}.orbit-pc{animation-delay:-1.7s!important}.orbit-health{animation-delay:-3.2s!important}
+.module-card:before{display:block!important;animation:moduleAura 7s ease-in-out infinite alternate!important}
+.module-core{box-shadow:0 0 35px #087cff66,0 0 90px #087cff33,inset 0 0 32px #37ddeb33!important}
+.module-core:before,.module-core:after,.core-rings{animation:coreOrbit 8s linear infinite!important}
+.module-core:after{animation-duration:16s!important;animation-direction:reverse!important}
+.core-rings{animation-duration:25s!important}
+.orbit-card:hover,.module-core:hover{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important}
+body:before{animation:nebulaSpin 34s linear infinite!important}
+body:after{animation:starDrift 48s linear infinite!important}
+.logo{animation:logoPulse 4s ease-in-out infinite!important}
+.boot-screen{display:grid!important;opacity:0;visibility:hidden;pointer-events:none;background:radial-gradient(circle at center,#0b3154 0%,#050f20 68%)!important;transition:opacity .45s ease,visibility .45s ease!important}
+.boot-screen.active{opacity:1;visibility:visible!important}
+.boot-ring,.boot-scan{animation:coreOrbit 3s linear infinite!important}
+.boot-word{animation:coreGlow 1.8s ease-in-out infinite!important}
+@media(max-width:520px){#moduleHub.orbit-hub{height:490px!important;min-height:440px!important;margin-top:12px!important}.orbit-card{width:clamp(108px,29vw,132px)!important;min-height:108px!important}.orbit-house{left:23%!important;top:19%!important}.orbit-finance{left:77%!important;top:19%!important}.orbit-pc{left:23%!important;top:80%!important}.orbit-health{left:77%!important;top:80%!important}.orbit-caption{top:calc(50% + 118px)!important}}
+@media(prefers-reduced-motion:reduce){.ambient,.ambient *,.orbit-card,.module-core,.orbit-track,.logo,.boot-ring,.boot-word{animation:none!important}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -688,4 +719,6 @@ if(new URLSearchParams(location.search).get('screen')==='health'){
 }
 
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+window.addEventListener('load',()=>{setTimeout(playBoot,250)});
 </script></body></html>
