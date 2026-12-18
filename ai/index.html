@@ -127,14 +127,46 @@ body.module-launching .module-hub{perspective:800px}
 .module-card.selected .module-symbol{transform:scale(1.65);color:#e7fcff;text-shadow:0 0 28px #37ddeb,0 0 58px #087cff;transition:transform .42s cubic-bezier(.15,.8,.2,1)}
 .module-card.selected .module-name{transform:scale(1.18);transform-origin:left center;transition:transform .42s}
 
+
+/* Central NOVA core with orbital category stations */
+.module-hub.orbit-hub{position:relative;display:block;width:min(100%,560px);height:min(67vh,540px);min-height:440px;margin:clamp(12px,4vh,36px) auto 18px;isolation:isolate}
+.orbit-hub:before{content:"";position:absolute;left:50%;top:50%;width:min(78vw,410px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #1e6a9b66;border-radius:50%;box-shadow:0 0 45px #087cff14,inset 0 0 35px #087cff0d;animation:orbitBreath 5s ease-in-out infinite}
+.orbit-hub:after{content:"";position:absolute;left:50%;top:50%;width:min(62vw,320px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed #39dfff55;border-radius:50%;animation:orbitRotate 32s linear infinite;pointer-events:none}
+.orbit-track{position:absolute;left:50%;top:50%;border:1px solid #168cff33;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg);width:min(94vw,500px);height:min(53vw,285px)}
+.orbit-track.orbit-two{width:min(72vw,390px);height:min(90vw,440px);transform:translate(-50%,-50%) rotate(24deg);border-style:dotted;opacity:.55}
+.orbit-card{position:absolute;width:clamp(112px,27vw,150px);min-height:116px;padding:13px 10px;align-items:center;text-align:center;justify-content:center;border-radius:50%;aspect-ratio:1;gap:5px;z-index:2;transform:translate(-50%,-50%);animation:stationFloat 5s ease-in-out infinite}
+.orbit-house{left:50%;top:8%}.orbit-pc{left:12%;top:68%;animation-delay:-1.7s}.orbit-health{left:88%;top:68%;animation-delay:-3.2s}
+.orbit-card .module-symbol{font-size:29px}.orbit-card .module-name{font-size:10px;letter-spacing:.8px}.orbit-card small{font-size:9px}
+.module-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(142px,39vw,194px);aspect-ratio:1;border-radius:50%;border:1px solid #51dfffaa;background:radial-gradient(circle at 50% 40%,#1a8fff66,#0b3152ee 58%,#06182a 78%);box-shadow:0 0 35px #087cff66,0 0 90px #087cff33,inset 0 0 32px #37ddeb33;color:#eafaff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:3;cursor:pointer;overflow:visible;transition:transform .4s,box-shadow .4s}
+.module-core:before,.module-core:after,.core-rings{content:"";position:absolute;inset:-12px;border:1px solid #37ddeb88;border-radius:50%;animation:coreOrbit 8s linear infinite}
+.module-core:after{inset:-24px;border-style:dashed;border-color:#168cff99;animation-duration:16s;animation-direction:reverse}
+.core-rings{inset:-36px;border-color:#168cff55;border-style:dotted;animation-duration:25s}
+.module-core:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 55px #37ddeb88,0 0 120px #087cff55,inset 0 0 42px #37ddeb44}
+.core-star{font-size:44px;color:#9af4ff;text-shadow:0 0 14px #37ddeb,0 0 35px #087cff;animation:coreGlow 2.5s ease-in-out infinite}
+.module-core b{font-size:13px;letter-spacing:2px}.module-core small{font-size:9px;letter-spacing:4px;color:#8bdff6}
+.orbit-caption{position:absolute;left:50%;top:calc(50% + clamp(108px,27vw,135px));transform:translateX(-50%);white-space:nowrap;font-size:8px;letter-spacing:3px;color:#6499bd;text-shadow:0 0 10px #087cff66}
+.module-card.selected{z-index:9;left:50%;top:50%;transform:translate(-50%,-50%) scale(2.45);opacity:1;filter:drop-shadow(0 0 34px #168cffaa);border-color:#70efff;background:radial-gradient(circle,#15588a,#071a2d 72%);transition:left .58s cubic-bezier(.15,.8,.2,1),top .58s cubic-bezier(.15,.8,.2,1),transform .58s cubic-bezier(.15,.8,.2,1),opacity .45s}
+.module-card.selected .module-symbol{transform:scale(1.25);color:#e7fcff;text-shadow:0 0 28px #37ddeb,0 0 58px #087cff}
+.module-card.selected .module-name{transform:scale(1.1)}
+body.module-launching .orbit-card:not(.selected){opacity:.25;filter:blur(2px);transition:opacity .45s,filter .45s}
+body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+@keyframes orbitBreath{50%{box-shadow:0 0 70px #087cff2a,inset 0 0 55px #087cff1c;opacity:.7}}
+@keyframes orbitRotate{to{rotate:360deg}}
+@keyframes coreOrbit{to{rotate:360deg}}
+@keyframes stationFloat{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media(max-width:390px){.module-hub.orbit-hub{min-height:410px;height:60vh}.orbit-card{width:108px;min-height:108px}.orbit-house{top:7%}.orbit-pc{left:13%;top:70%}.orbit-health{left:87%;top:70%}.module-core{width:140px}.orbit-caption{top:calc(50% + 105px)}}
+@media(prefers-reduced-motion:reduce){.orbit-hub:before,.orbit-hub:after,.orbit-track,.orbit-card,.module-core:before,.module-core:after,.core-rings{animation:none!important}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
-<nav class="module-hub" id="moduleHub" aria-label="NOVA kategorileri">
- <button class="module-card home-module" data-open="house" type="button"><span class="module-symbol">⌂</span><span class="module-name">EVİM</span><small>Akıllı ev haritası</small><i class="module-glow"></i></button>
- <button class="module-card" data-open="pc" type="button"><span class="module-symbol">▣</span><span class="module-name">PC KONTROLÜ</span><small>Uzaktan bilgisayar</small><i class="module-glow"></i></button>
- <button class="module-card" data-open="health" type="button"><span class="module-symbol">♡</span><span class="module-name">NOVA HEALTH</span><small>Sağlık ve aktivite</small><i class="module-glow"></i></button>
- <button class="module-card" data-open="assistant" type="button"><span class="module-symbol">✳</span><span class="module-name">ASİSTAN</span><small>Sesli komut merkezi</small><i class="module-glow"></i></button>
+<nav class="module-hub orbit-hub" id="moduleHub" aria-label="NOVA kategorileri">
+ <div class="orbit-track orbit-one"></div><div class="orbit-track orbit-two"></div>
+ <button class="module-card orbit-card orbit-house" data-open="house" type="button"><span class="module-symbol">⌂</span><span class="module-name">EVİM</span><small>Akıllı ev</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-pc" data-open="pc" type="button"><span class="module-symbol">▣</span><span class="module-name">PC KONTROLÜ</span><small>Uzaktan erişim</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-health" data-open="health" type="button"><span class="module-symbol">♡</span><span class="module-name">HEALTH</span><small>Sağlık takibi</small><i class="module-glow"></i></button>
+ <button class="module-core" data-open="assistant" type="button"><span class="core-rings"></span><span class="core-star">✳</span><b>ASİSTAN</b><small>NOVA</small></button>
+ <div class="orbit-caption">KOMUTA MERKEZİ</div>
 </nav>
 <section class="module-page" id="housePage" aria-label="Ev haritası">
  <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>EVİM</h2></div><span class="live-dot">● TASARIM</span></div>
@@ -170,7 +202,7 @@ body.module-launching .module-hub{perspective:800px}
 </main>
 <script>
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
-const moduleCards=[...document.querySelectorAll('.module-card')];
+const moduleCards=[...document.querySelectorAll('.orbit-card')];
 function openModule(name,card){
  document.body.classList.add('module-launching');
  const go=()=>{
@@ -182,9 +214,9 @@ function openModule(name,card){
   else document.body.classList.add('show-assistant');
   moduleCards.forEach(x=>x.classList.remove('selected'));
  };
- if(card){card.classList.add('selected');setTimeout(go,420)}else go();
+ if(card){card.classList.add('selected');setTimeout(go,650)}else{const core=document.querySelector('.module-core');if(core){core.style.transform='translate(-50%,-50%) scale(1.75)';core.style.opacity='0';setTimeout(()=>{core.style.transform='';core.style.opacity=''},560)}setTimeout(go,560)}
 }
-moduleCards.forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card)));
+moduleCards.forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card)));document.querySelector('.module-core')?.addEventListener('click',()=>openModule('assistant',null));
 document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
  document.body.classList.remove('show-house','show-pc','show-health','show-assistant','module-launching');
  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
