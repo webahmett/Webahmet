@@ -135,7 +135,7 @@ body.module-launching .module-hub{perspective:800px}
 .orbit-track{position:absolute;left:50%;top:50%;border:1px solid #168cff33;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg);width:min(94vw,500px);height:min(53vw,285px)}
 .orbit-track.orbit-two{width:min(72vw,390px);height:min(90vw,440px);transform:translate(-50%,-50%) rotate(24deg);border-style:dotted;opacity:.55}
 .orbit-card{position:absolute;width:clamp(112px,27vw,150px);min-height:116px;padding:13px 10px;align-items:center;text-align:center;justify-content:center;border-radius:50%;aspect-ratio:1;gap:5px;z-index:2;transform:translate(-50%,-50%);animation:stationFloat 5s ease-in-out infinite}
-.orbit-house{left:50%;top:8%}.orbit-pc{left:12%;top:68%;animation-delay:-1.7s}.orbit-health{left:88%;top:68%;animation-delay:-3.2s}
+.orbit-house{left:22%;top:19%}.orbit-finance{left:78%;top:19%;animation-delay:-.8s}.orbit-pc{left:22%;top:79%;animation-delay:-1.7s}.orbit-health{left:78%;top:79%;animation-delay:-3.2s}
 .orbit-card .module-symbol{font-size:29px}.orbit-card .module-name{font-size:10px;letter-spacing:.8px}.orbit-card small{font-size:9px}
 .module-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(142px,39vw,194px);aspect-ratio:1;border-radius:50%;border:1px solid #51dfffaa;background:radial-gradient(circle at 50% 40%,#1a8fff66,#0b3152ee 58%,#06182a 78%);box-shadow:0 0 35px #087cff66,0 0 90px #087cff33,inset 0 0 32px #37ddeb33;color:#eafaff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:3;cursor:pointer;overflow:visible;transition:transform .4s,box-shadow .4s}
 .module-core:before,.module-core:after,.core-rings{content:"";position:absolute;inset:-12px;border:1px solid #37ddeb88;border-radius:50%;animation:coreOrbit 8s linear infinite}
@@ -154,7 +154,7 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
 @keyframes orbitRotate{to{rotate:360deg}}
 @keyframes coreOrbit{to{rotate:360deg}}
 @keyframes stationFloat{0%,100%{margin-top:0}50%{margin-top:-8px}}
-@media(max-width:390px){.module-hub.orbit-hub{min-height:410px;height:60vh}.orbit-card{width:108px;min-height:108px}.orbit-house{top:7%}.orbit-pc{left:13%;top:70%}.orbit-health{left:87%;top:70%}.module-core{width:140px}.orbit-caption{top:calc(50% + 105px)}}
+@media(max-width:390px){.module-hub.orbit-hub{min-height:410px;height:60vh}.orbit-card{width:108px;min-height:108px}.orbit-house{left:22%;top:19%}.orbit-finance{left:78%;top:19%}.orbit-pc{left:22%;top:79%}.orbit-health{left:78%;top:79%}.module-core{width:140px}.orbit-caption{top:calc(50% + 105px)}}
 @media(prefers-reduced-motion:reduce){.orbit-hub:before,.orbit-hub:after,.orbit-track,.orbit-card,.module-core:before,.module-core:after,.core-rings{animation:none!important}}
 
 
@@ -374,12 +374,12 @@ body { text-rendering:optimizeSpeed; }
 <nav class="module-hub orbit-hub" id="moduleHub" aria-label="NOVA kategorileri">
  <div class="orbit-track orbit-one"></div><div class="orbit-track orbit-two"></div>
  <button class="module-card orbit-card orbit-house" data-open="house" type="button"><span class="module-symbol">⌂</span><span class="module-name">EVİM</span><small>Akıllı ev</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-finance" data-open="finance" type="button"><span class="module-symbol">₺</span><span class="module-name">MUHASEBE</span><small>Gelir · Gider</small><i class="module-glow"></i></button>
  <button class="module-card orbit-card orbit-pc" data-open="pc" type="button"><span class="module-symbol">▣</span><span class="module-name">PC KONTROLÜ</span><small>Uzaktan erişim</small><i class="module-glow"></i></button>
  <button class="module-card orbit-card orbit-health" data-open="health" type="button"><span class="module-symbol">♡</span><span class="module-name">HEALTH</span><small>Sağlık takibi</small><i class="module-glow"></i></button>
  <button class="module-core" data-open="assistant" type="button"><span class="core-rings"></span><span class="core-star">✳</span><b>ASİSTAN</b><small>NOVA</small></button>
  <div class="orbit-caption">KOMUTA MERKEZİ</div>
 </nav>
-<button class="finance-launch" data-open="finance" type="button"><span>₺</span><b>MUHASEBE</b><small>Gelir · Gider · Raporlar</small></button>
 <section class="module-page" id="housePage" aria-label="Ev haritası">
  <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>EVİM</h2></div><span class="live-dot">● TASARIM</span></div>
  <div class="house-layout">
