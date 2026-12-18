@@ -121,6 +121,12 @@ body.module-launching .module-hub{perspective:800px}
 @keyframes bootText{0%{opacity:0;transform:scale(.7);filter:blur(8px)}35%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
 @media(max-width:520px){.hero{padding-top:14px}.chat{padding:11px}.tools{gap:6px}.tools select{min-width:110px}}
 
+
+/* EVİM launch: focus the house emblem before entering */
+.module-card.selected{z-index:8;transform:scale(1.52);opacity:1;filter:drop-shadow(0 0 34px #168cffaa);border-color:#70efff;background:radial-gradient(circle,#15588a,#071a2d 72%)}
+.module-card.selected .module-symbol{transform:scale(1.65);color:#e7fcff;text-shadow:0 0 28px #37ddeb,0 0 58px #087cff;transition:transform .42s cubic-bezier(.15,.8,.2,1)}
+.module-card.selected .module-name{transform:scale(1.18);transform-origin:left center;transition:transform .42s}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
