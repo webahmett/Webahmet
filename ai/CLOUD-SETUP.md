@@ -32,7 +32,7 @@ NOVA arayüzü GitHub Pages'te kalır. Gemini bağlantısı Cloudflare Workers �
 ## Teknik notlar
 
 - Gemini çağrısı Google'ın güncel Interactions API REST uç noktasını kullanır: `/v1beta/interactions`.
-- Varsayılan model `gemini-3.8-flash` olarak ayarlanmıştır. Gerekirse Cloudflare Worker secret/variable `GEMINI_MODEL` ile değiştirilebilir.
+- Varsayılan model `gemini-3.5-flash-lite` olarak ayarlanmıştır. Gerekirse Cloudflare Worker secret/variable `GEMINI_MODEL` ile değiştirilebilir.
 - Bu sürüm konuşmayı tarayıcı SpeechRecognition → bulut Gemini → cihaz SpeechSynthesis zinciriyle yapar. Gemini Live çift yönlü ses akışı henüz uygulanmış değildir.
 - Worker kodu `wrangler.toml` ile Wrangler üzerinden de dağıtılabilir. Secret'ları komut satırına veya repoya yazma.
 - Sağlık verileri, akıllı ev cihazları, PC kontrolü ve tarayıcıdaki muhasebe verileri otomatik olarak buluta senkronize edilmez.
