@@ -467,12 +467,12 @@ async function api(path,body){
  if(!res.ok)throw new Error(data.error||'İstek başarısız.');
  return data;
 }
-function normalizeCommand(value){return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim()}
+function normalizeCommand(value){return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function novaLocalCommand(text){
  const q=normalizeCommand(text);
- if(/\\b(firlatma baslat|firlatmayi baslat|firlatma protokolunu baslat)\\b/.test(q))return 'Fırlatma simülasyonu başlatılıyor... Şaka modu aktif. Efendim, hedef yalnızca uzaktaki hayalî bir tost makinesi. Gerçek bir fırlatma veya cihaz işlemi yapılmadı.';
- if(/\\b(cihaz imha baslat|cihaz imha|cihazi imha et)\\b/.test(q))return 'Cihaz imha simülasyonu başlatıldı... Şaka yapıyorum efendim. Hiçbir cihaza erişmiyorum ve hiçbir cihaza zarar verilmiyor.';
- if(/\\b(ev imha|evi imha et|ev imha baslat)\\b/.test(q))return 'Ev imha protokolü iptal edildi. Efendim, önce evin Wi-Fi çekmeyen köşelerini kurtarmamız gerekiyor. Şaka modu dışında hiçbir işlem yapılmadı.';
+ if(/\b(firlatma baslat|firlatmayi baslat|firlatma protokolunu baslat)\b/.test(q))return 'Fırlatma simülasyonu başlatılıyor... Şaka modu aktif. Efendim, hedef yalnızca uzaktaki hayalî bir tost makinesi. Gerçek bir fırlatma veya cihaz işlemi yapılmadı.';
+ if(/\b(cihaz imha baslat|cihaz imha|cihazi imha et)\b/.test(q))return 'Cihaz imha simülasyonu başlatıldı... Şaka yapıyorum efendim. Hiçbir cihaza erişmiyorum ve hiçbir cihaza zarar verilmiyor.';
+ if(/\b(ev imha|evi imha et|ev imha baslat)\b/.test(q))return 'Ev imha protokolü iptal edildi. Efendim, önce evin Wi-Fi çekmeyen köşelerini kurtarmamız gerekiyor. Şaka modu dışında hiçbir işlem yapılmadı.';
  return null;
 }
 async function respond(text){
@@ -481,7 +481,7 @@ async function respond(text){
  try{
   const localReply=novaLocalCommand(text);
   if(localReply){addMessage(localReply,'ai');speak(localReply);return;}
-  const jokeRequest=/\\b(saka yap|bir saka anlat|beni guldur|espri yap)\\b/.test(normalizeCommand(text));
+  const jokeRequest=/\b(saka yap|bir saka anlat|beni guldur|espri yap)\b/.test(normalizeCommand(text));
   const personality='NOVA kişiliği: Türkçe konuş. Profesyonel, sakin, zeki, kısa ve doğal ol; gerektiğinde hafif askerî/JARVIS tarzı hitap kullan. Kendiliğinden şaka yapma, korkutucu alarm veya fırlatma/imha anonsu üretme. Mizahı yalnızca kullanıcı açıkça şaka/espri istediğinde veya açıkça tanımlı zararsız simülasyon komutu verdiğinde kullan. Fırlatma, cihaz imhası ve ev imhası komutları yalnızca sözlü, hayalî ve zararsız rol canlandırmasıdır; hiçbir gerçek cihazı, sistemi veya fiziksel işlemi başlatma. Kullanıcıya gerçek işlem yapıldığı izlenimi verme. Sağlık verisi uydurma.\n';
   const data=await api('/api/ask',{message:personality+(jokeRequest?'Kullanıcı açıkça şaka istedi. Kısa, zekice ve uygun bir Türkçe espri yap. ':'')+ 'Kullanıcının mesajı: '+text,provider:$('provider').value});
   addMessage('['+data.provider+'] '+data.reply,'ai');speak(data.reply)
