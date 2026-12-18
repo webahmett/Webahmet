@@ -9,7 +9,7 @@ Ayrıntılı Cloudflare Workers + Gemini kurulumu için **[CLOUD-SETUP.md](./CLO
 - Bulut API: Cloudflare Workers
 - Yapay zekâ: Google Gemini Interactions API
 - Gizli anahtar: yalnızca Cloudflare Worker Secret
-- Varsayılan model: `gemini-3.8-flash`
+- Varsayılan model: `gemini-3.5-flash-lite`
 
 ## Ses
 Bu sürüm tarayıcıdaki Türkçe SpeechRecognition → bulut Gemini → cihazın SpeechSynthesis zincirini kullanır. Bu, Gemini Live çift yönlü ses akışı değildir. Mikrofonu kullanıcı başlatır; arka planda sürekli dinleme garanti edilmez.
