@@ -637,11 +637,11 @@ function speakHealthOverview(){
  const summaryRows=[...document.querySelectorAll('#healthPage .health-summary')];
  const readRow=row=>{
   const label=row.querySelector('b')?.textContent?.trim()||'Ölçüm';
-  const value=row.querySelector('strong')?.textContent?.replace(/\\s+/g,' ').trim()||'--';
+  const value=row.querySelector('strong')?.textContent?.replace(/\s+/g,' ').trim()||'--';
   return {label,value};
  };
  const readings=[...metricRows,...summaryRows].map(readRow);
- const available=readings.filter(x=>x.value&&!/^[-–—]+(?:\\s|$)/.test(x.value)&&!x.value.includes('bekliyor'));
+ const available=readings.filter(x=>x.value&&!/^[-–—]+(?:\s|$)/.test(x.value)&&!x.value.includes('bekliyor'));
  if(!available.length){
   speak('NOVA sağlık özeti. Şu anda sağlık cihazından canlı veri gelmiyor. Nabız, kalp ritmi, kandaki oksijen, vücut sıcaklığı, kan şekeri, uyku ve aktivite ölçümleri henüz bağlı değil. Bu nedenle sağlık durumun hakkında değerlendirme yapamam. Uyumlu cihaz bağlantısı kurulduğunda gerçek ölçümleri sesli olarak özetleyeceğim.');
   return;
@@ -650,7 +650,7 @@ function speakHealthOverview(){
  const pulse=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('nabız'));
  const oxygen=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('oksijen'));
  const temp=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('sıcaklık'));
- const numberOf=x=>{const m=x?.value.match(/-?\\d+(?:[.,]\\d+)?/);return m?Number(m[0].replace(',','.')):null};
+ const numberOf=x=>{const m=x?.value.match(/-?\d+(?:[.,]\d+)?/);return m?Number(m[0].replace(',','.')):null};
  const bpm=numberOf(pulse),spo=numberOf(oxygen),celsius=numberOf(temp);
  if(bpm!==null&&bpm>=120)alerts.push('Nabız ölçümün dakikada '+bpm+'. Bu değer dinlenme hâlindeyken yüksek olabilir. Birkaç dakika sakin şekilde dinlenip tekrar ölç. Yüksek kalırsa bir yetişkine haber verip sağlık uzmanından destek al.');
  if(spo!==null&&spo<92)alerts.push('Kandaki oksijen ölçümün yüzde '+spo+'. Bu düşük bir değer olabilir. Ölçümü doğru şekilde tekrar kontrol et ve hemen bir yetişkine haber vererek tıbbi yardım al.');
