@@ -338,6 +338,36 @@ body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
 .finance-report{margin-top:12px}.report-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1b3b57;font-size:11px}.report-row:last-child{border:0}
 @media(max-width:650px){.finance-layout{grid-template-columns:1fr}.finance-list-panel{min-height:120px}.finance-launch small{font-size:10px}}
 
+/* NOVA v15: low-overhead rendering on desktop and mobile */
+html { scroll-behavior:auto; }
+body { text-rendering:optimizeSpeed; }
+.ambient,.ambient *,.map-scan,.body-scan-line,.body-aura,
+.tile,.orbit-card,.module-card,.device-pin,.health-point i,
+.orb,.orb span,.logo,.core-rings,.orbit-track,
+.module-card:before,.module-card:after,.tile:after {
+  animation:none!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,
+.health-metric,.health-summary,.chat,.shell,.module-page {
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,
+.health-metric,.health-summary,.chat {
+  box-shadow:0 2px 10px #0002!important;
+}
+.tile:hover,.module-card:hover,.orbit-card:hover,.device-pin:hover,
+.health-point:hover,.health-point.active {
+  transition:none!important;
+}
+* { -webkit-tap-highlight-color:transparent; }
+@media (max-width:900px) {
+  .shell,.module-page,.health-page { contain:layout style; }
+  .messages { overscroll-behavior:contain; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
+}
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -607,34 +637,3 @@ if(new URLSearchParams(location.search).get('screen')==='health'){
 
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
-
-/* NOVA v15: low-overhead rendering on desktop and mobile */
-html { scroll-behavior:auto; }
-body { text-rendering:optimizeSpeed; }
-.ambient,.ambient *,.map-scan,.body-scan-line,.body-aura,
-.tile,.orbit-card,.module-card,.device-pin,.health-point i,
-.orb,.orb span,.logo,.core-rings,.orbit-track,
-.module-card:before,.module-card:after,.tile:after {
-  animation:none!important;
-}
-.tile,.module-card,.device-pin,.body-card,.health-focus,
-.health-metric,.health-summary,.chat,.shell,.module-page {
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-.tile,.module-card,.device-pin,.body-card,.health-focus,
-.health-metric,.health-summary,.chat {
-  box-shadow:0 2px 10px #0002!important;
-}
-.tile:hover,.module-card:hover,.orbit-card:hover,.device-pin:hover,
-.health-point:hover,.health-point.active {
-  transition:none!important;
-}
-* { -webkit-tap-highlight-color:transparent; }
-@media (max-width:900px) {
-  .shell,.module-page,.health-page { contain:layout style; }
-  .messages { overscroll-behavior:contain; }
-}
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
-}
