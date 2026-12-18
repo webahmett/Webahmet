@@ -470,7 +470,7 @@ body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
 <script>
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
 const moduleCards=[...document.querySelectorAll('.orbit-card')];
-const moduleStates=['show-house','show-pc','show-health','show-assistant'];
+const moduleStates=['show-house','show-pc','show-health','show-finance','show-assistant'];
 function openModule(name,card){
  const allowed=['house','pc','health','finance','assistant'];
  if(!allowed.includes(name))return;
@@ -521,6 +521,45 @@ function novaLocalCommand(text){
  if(/\b(ev imha|evi imha et|ev imha baslat)\b/.test(q))return 'Ev imha protokolü iptal edildi. Efendim, önce evin Wi-Fi çekmeyen köşelerini kurtarmamız gerekiyor. Şaka modu dışında hiçbir işlem yapılmadı.';
  return null;
 }
+
+/* Local-first NOVA bookkeeping */
+const FIN_KEY='nova_finance_v1';
+let financeRows=[];try{financeRows=JSON.parse(localStorage.getItem(FIN_KEY)||'[]');if(!Array.isArray(financeRows))financeRows=[]}catch{financeRows=[]}
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n||0);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+if($('finDate'))$('finDate').value=today();
+function saveFinance(){localStorage.setItem(FIN_KEY,JSON.stringify(financeRows));renderFinance()}
+function renderFinance(){
+ const sum=(type,rows=financeRows)=>rows.filter(x=>x.type===type).reduce((a,x)=>a+x.amount,0);
+ const month=today().slice(0,7), monthly=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(month));
+ $('finIncome').textContent=money(sum('income'));$('finExpense').textContent=money(sum('expense'));$('finBalance').textContent=money(sum('income')-sum('expense'));$('finMonth').textContent=money(sum('expense',monthly));
+ const host=$('finRecords');host.replaceChildren();
+ [...financeRows].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).forEach(x=>{
+  const row=document.createElement('div');row.className='finance-record';
+  const meta=document.createElement('div');meta.className='record-meta';const title=document.createElement('b');title.textContent=x.category;const sub=document.createElement('small');sub.textContent=x.date+' · '+(x.note||(x.type==='income'?'Gelir':'Gider'));meta.append(title,sub);
+  const amount=document.createElement('strong');amount.textContent=(x.type==='income'?'+':'−')+money(x.amount);amount.style.color=x.type==='income'?'#55e5a7':'#ff9ba5';
+  const del=document.createElement('button');del.type='button';del.textContent='Sil';del.setAttribute('aria-label','Kaydı sil');del.addEventListener('click',()=>{if(confirm('Bu kaydı silmek istiyor musun?')){financeRows=financeRows.filter(y=>y.id!==x.id);saveFinance()}});
+  row.append(meta,amount,del);host.append(row);
+ });
+ if(!financeRows.length)host.textContent='Henüz kayıt yok.';
+ const groups={};monthly.forEach(x=>groups[x.category]=(groups[x.category]||0)+x.amount);
+ const report=$('finReport');report.replaceChildren();const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length)report.textContent='Bu ay henüz gider kaydı bulunmuyor.';
+ else entries.forEach(([name,value])=>{const line=document.createElement('div');line.className='report-row';const a=document.createElement('span');a.textContent=name;const b=document.createElement('b');b.textContent=money(value);line.append(a,b);report.append(line)});
+}
+$('financeForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('finAmount').value),category=$('finCategory').value.trim(),date=$('finDate').value;if(!(amount>0)||!category||!date)return;financeRows.push({id:Date.now()+Math.random(),type:document.querySelector('input[name="finType"]:checked').value,amount,category,date,note:$('finNote').value.trim()});saveFinance();$('finAmount').value='';$('finCategory').value='';$('finNote').value='';});
+$('finExport').addEventListener('click',()=>{const rows=[['Tür','Tutar','Kategori','Tarih','Açıklama'],...financeRows.map(x=>[x.type==='income'?'Gelir':'Gider',x.amount,x.category,x.date,x.note])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='nova-muhasebe.csv';a.click();URL.revokeObjectURL(url)});
+function financeVoice(text){
+ const q=normalizeCommand(text),m=q.match(/(?:gelir|gider|harcama|kazanc).{0,30}?(\d+(?:[.,]\d{1,2})?)/)||q.match(/(\d+(?:[.,]\d{1,2})?).{0,25}?(?:tl|lira)/);
+ if(/(?:ne kadar|ozet|rapor|toplam|harcadim|harcama).*(?:harca|gider|gelir|para|bu ay)?/.test(q)||/bu ay/.test(q)&&/ne kadar|ozet|rapor/.test(q)){
+  const inc=financeRows.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),out=financeRows.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0),mon=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+x.amount,0);
+  return 'Muhasebe özetin: toplam gelir '+money(inc)+', toplam gider '+money(out)+', kalan bakiye '+money(inc-out)+', bu ayki gider '+money(mon)+'. Kayıtların bu cihazda saklanıyor.';
+ }
+ if(m){const amount=Number(m[1].replace(',','.'));if(amount>0&&amount<100000000){const type=/gelir|kazanc|aldim|kazandim/.test(q)&&!/gider|harcama|harcadim|odeme/.test(q)?'income':'expense';let category='Diğer';for(const c of ['yemek','ulasim','market','fatura','egitim','eglence','giyim','saglik','maas','siparis'])if(q.includes(c)){category=c;break;}financeRows.push({id:Date.now()+Math.random(),type,amount,category,date:today(),note:'Sesli kayıt'});saveFinance();return money(amount)+' tutarında '+(type==='income'?'gelir':'gider')+' kaydettim. Kategori: '+category+'. Kayıt yalnızca bu cihazda saklandı.';}}
+ return null;
+}
+renderFinance();
+
 async function respond(text){
  if(processing)return;
  processing=true;addMessage(text,'user');
