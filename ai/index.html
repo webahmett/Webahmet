@@ -512,7 +512,7 @@ function openModule(name,card){
   document.body.classList.add('show-'+name);
   const target=$(page);
   if(target)target.classList.add('visible');
-  if(name==='health')window.setTimeout(speakHealthOverview,650);
+  if(name==='health')speakHealthOverview();
  }else{
   document.body.classList.add('show-assistant');
  }
