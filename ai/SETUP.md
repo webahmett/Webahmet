@@ -42,3 +42,20 @@ API kullanımı sağlayıcıların ücretlendirme ve hesap koşullarına tabidir
 - Mikrofon kullanıcı başlatmadan açılmaz.
 - API anahtarları yalnızca yerel sunucuda ortam değişkeni olarak tutulmalıdır.
 - Gerçek mesaj gönderimi, dosya silme, ödeme veya başka dış etkili işlemler ileride ayrıca kullanıcı onayıyla yapılmalıdır.
+
+
+## SmartThings bağlantısı (ilk test - salt okunur)
+
+NOVA sunucusu SmartThings cihaz listesini ve seçilen cihazın durumunu güvenli şekilde sunucu üzerinden okuyabilir. Bu ilk aşama cihaz komutu göndermez.
+
+1. SmartThings hesabında kişisel erişim anahtarı oluşturun: https://account.smartthings.com/tokens
+2. Yalnızca gerekli olan `r:devices` (cihazları okuma) iznini seçin. Anahtar 24 saat geçerlidir; süresi dolunca yenilenmesi gerekir.
+3. Anahtarı sohbet mesajına, HTML dosyasına veya GitHub deposuna yazmayın.
+4. Windows Komut İstemi'nde sunucuyu başlatmadan önce aynı pencerede şunu tanımlayın:
+```bat
+set SMARTTHINGS_TOKEN=BURAYA_KENDI_ANAHTARINIZ
+npm start
+``
+5. Sunucu çalışırken NOVA'nın yerel API'si `POST /api/smartthings/devices` ile cihaz listesini, `POST /api/smartthings/status` ve `{"deviceId":"..."}` gövdesiyle cihaz durumunu okuyabilir. Her iki istek de mevcut NOVA eşleştirme başlığını (`x-webahmet-token`) gerektirir.
+
+**Önemli:** GitHub Pages tek başına Node.js sunucusu çalıştırmaz. Bu bağlantı kodu şu anda yalnızca NOVA'nın Node.js sunucusu çalışırken kullanılabilir. Telefonda GitHub Pages üzerinden uzaktan erişim için ayrıca HTTPS kullanan güvenli bir sunucu dağıtımı gerekir. Kalıcı OAuth bağlantısı için SmartThings API Access App ve Developer/Business planı gereklilikleri vardır; bu nedenle ücretsiz test anahtarı yalnızca geçici deneme içindir.
