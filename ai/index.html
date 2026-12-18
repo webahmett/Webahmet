@@ -385,36 +385,26 @@ body:not(.show-house):not(.show-pc):not(.show-health):not(.show-assistant) #modu
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
 const moduleCards=[...document.querySelectorAll('.orbit-card')];
 const moduleStates=['show-house','show-pc','show-health','show-assistant'];
-let moduleTimer=null;
 function openModule(name,card){
  const allowed=['house','pc','health','assistant'];
  if(!allowed.includes(name))return;
- if(moduleTimer)clearTimeout(moduleTimer);
- document.body.classList.remove('module-launching');
- moduleCards.forEach(x=>x.classList.remove('selected'));
- if(card){card.classList.add('selected');document.body.classList.add('module-launching')}
- moduleTimer=setTimeout(()=>{
-  document.body.classList.remove(...moduleStates,'module-launching');
-  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
-  const page={house:'housePage',pc:'pcPage',health:'healthPage'}[name];
-  if(page){
-   document.body.classList.add('show-'+name);
-   const target=$(page);
-   if(target)target.classList.add('visible');
-  }else{
-   document.body.classList.add('show-assistant');
-  }
-  moduleCards.forEach(x=>x.classList.remove('selected'));
-  moduleTimer=null;
- },card?220:80);
-}
-document.querySelectorAll('[data-open]').forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card.classList.contains('orbit-card')?card:null)));
-document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
- if(moduleTimer)clearTimeout(moduleTimer);
  document.body.classList.remove(...moduleStates,'module-launching');
  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
  moduleCards.forEach(x=>x.classList.remove('selected'));
- moduleTimer=null;
+ const page={house:'housePage',pc:'pcPage',health:'healthPage'}[name];
+ if(page){
+  document.body.classList.add('show-'+name);
+  const target=$(page);
+  if(target)target.classList.add('visible');
+ }else{
+  document.body.classList.add('show-assistant');
+ }
+}
+document.querySelectorAll('[data-open]').forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card.classList.contains('orbit-card')?card:null)));
+document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
+ document.body.classList.remove(...moduleStates,'module-launching');
+ document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+ moduleCards.forEach(x=>x.classList.remove('selected'));
 }));
 document.querySelectorAll('[data-device]').forEach(el=>el.addEventListener('click',()=>{
  const name=el.dataset.device;
