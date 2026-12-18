@@ -157,6 +157,55 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
 @media(max-width:390px){.module-hub.orbit-hub{min-height:410px;height:60vh}.orbit-card{width:108px;min-height:108px}.orbit-house{top:7%}.orbit-pc{left:13%;top:70%}.orbit-health{left:87%;top:70%}.module-core{width:140px}.orbit-caption{top:calc(50% + 105px)}}
 @media(prefers-reduced-motion:reduce){.orbit-hub:before,.orbit-hub:after,.orbit-track,.orbit-card,.module-core:before,.module-core:after,.core-rings{animation:none!important}}
 
+
+/* NOVA HEALTH body-map interface */
+.health-page{padding:18px 18px 34px;max-width:1100px;margin:0 auto;color:#eaf8ff}
+.health-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px;font-size:10px;letter-spacing:1.5px;color:#9bdcff}
+.health-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#43e5ff;box-shadow:0 0 12px #43e5ff;margin-right:7px}
+.health-topline small{color:#658cac;letter-spacing:.3px}
+.health-connection{font-size:9px;color:#7ba6c5;letter-spacing:1px}
+.health-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:14px}
+.body-card,.health-focus,.health-metric,.health-summary{background:linear-gradient(145deg,#071a30eF,#061225f5);border:1px solid #1a4d78;border-radius:18px;box-shadow:inset 0 0 30px #087cff0b,0 12px 35px #0003}
+.body-card{overflow:hidden;position:relative}
+.body-card-head{display:flex;justify-content:space-between;align-items:center;padding:16px 17px 0;font-size:10px;letter-spacing:1.6px;color:#b8eaff}
+.body-card-head span{font-size:10px;letter-spacing:0;color:#668dad}
+.body-stage{height:470px;max-height:68vh;min-height:390px;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 47%,#0d3760a6 0%,#07172c33 49%,transparent 72%)}
+.body-aura{position:absolute;width:230px;height:380px;border:1px solid #1d83d744;border-radius:50%;box-shadow:0 0 45px #087cff18,inset 0 0 40px #087cff16;animation:healthAura 5s ease-in-out infinite}
+.body-aura:before,.body-aura:after{content:"";position:absolute;inset:18px -22px;border:1px dashed #3aa8e544;border-radius:50%;transform:rotate(22deg)}
+.body-aura:after{transform:rotate(-22deg);inset:35px -38px}
+.human-outline{height:96%;max-height:450px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 0 12px #168dff55)}
+.health-point{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;background:#071d34eF;border:1px solid #35bfff88;border-radius:30px;padding:6px 9px;color:#bcefff;font-size:9px;letter-spacing:1px;box-shadow:0 0 18px #078dff25;cursor:pointer;transition:.25s}
+.health-point i{width:8px;height:8px;border-radius:50%;background:#55e8ff;box-shadow:0 0 12px #55e8ff;animation:healthPulse 1.7s infinite}
+.health-point:focus-visible,.health-point:hover,.health-point.active{outline:none;background:#0d4b77;border-color:#8af5ff;box-shadow:0 0 24px #12bfff88;transform:scale(1.08)}
+.point-head{left:calc(50% + 48px);top:9%}.point-chest{left:calc(50% + 40px);top:34%}.point-arm{left:calc(50% - 133px);top:47%}.point-wrist{left:calc(50% + 70px);top:66%}.point-finger{left:calc(50% - 126px);top:77%}
+.body-scan-line{position:absolute;z-index:2;left:18%;right:18%;height:1px;top:22%;background:linear-gradient(90deg,transparent,#4beaff,#168dff,transparent);box-shadow:0 0 12px #31dfff;opacity:.35;animation:bodyScan 5s linear infinite;pointer-events:none}
+.body-card-foot{padding:11px 16px 14px;border-top:1px solid #17446a;color:#6e9ab9;font-size:10px;text-align:center}
+.health-side{display:flex;flex-direction:column;gap:11px}
+.health-focus{padding:17px;min-height:168px;position:relative;overflow:hidden}
+.health-focus:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;top:-75px;background:#087cff1c;filter:blur(10px)}
+.focus-kicker{font-size:9px;letter-spacing:2px;color:#6da9cf}
+.focus-icon{font-size:24px;color:#5ceaff;margin-top:12px;text-shadow:0 0 18px #26cfff}
+.health-focus h3{font-size:18px;margin:4px 0 5px;color:#e6f8ff}
+.health-focus p{font-size:11px;line-height:1.6;color:#8eb2cd;margin:0 0 12px;max-width:330px}
+.health-wait{font-size:9px;letter-spacing:1.4px;color:#6fe7ff;border:1px solid #2587b766;padding:6px 9px;border-radius:20px;display:inline-block}
+.health-metrics{display:grid;gap:7px}
+.health-metric{padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:57px;border-radius:13px}
+.health-metric>span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#0b3152;color:#55dcff;font-size:17px}
+.health-metric>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.health-metric b{font-size:11px;color:#d9f2ff}.health-metric small{font-size:9px;color:#7098b6;font-weight:400}
+.health-metric strong{font-size:15px;color:#8deaff;font-weight:500}.health-metric strong small{font-size:9px}
+.health-bottom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.health-summary{padding:13px;display:flex;align-items:center;gap:10px;min-width:0}
+.health-summary>span{font-size:20px;color:#52dfff}.health-summary div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.health-summary b{font-size:10px;letter-spacing:1px}.health-summary small{font-size:9px;color:#779ab6;line-height:1.4}
+.health-summary strong{font-size:16px;color:#8ceaff}
+.health-disclaimer{font-size:9px;line-height:1.5;color:#6688a5;text-align:center;margin:13px auto 0;max-width:750px}
+@keyframes healthPulse{50%{box-shadow:0 0 2px #55e8ff,0 0 18px #55e8ff;opacity:.65}}
+@keyframes healthAura{50%{transform:scale(1.035);opacity:.65}}
+@keyframes bodyScan{0%{top:15%;opacity:0}20%{opacity:.5}85%{opacity:.4}100%{top:83%;opacity:0}}
+@media(max-width:720px){.health-page{padding:12px 10px 28px}.health-layout{grid-template-columns:1fr}.body-stage{height:430px;max-height:62vh}.health-bottom-grid{grid-template-columns:1fr}.health-topline{align-items:flex-start;flex-direction:column}.health-side{display:grid;grid-template-columns:1fr}.health-metrics{grid-template-columns:1fr 1fr}.health-metric{padding:9px 8px;gap:7px}.health-metric strong{font-size:13px}.point-arm{left:calc(50% - 132px)}}
+@media(max-width:390px){.body-stage{height:390px;min-height:370px}.human-outline{height:94%}.health-metrics{grid-template-columns:1fr}.point-arm{left:calc(50% - 125px)}.point-finger{left:calc(50% - 116px)}.health-point{font-size:8px;padding:5px 7px}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -191,7 +240,50 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
  <p class="module-note">Bu harita başlangıç yerleşimidir. Gerçek oda konumlarını senin belirlemen, canlı cihaz durumları içinse ilgili bağlantıların kurulması gerekir.</p>
 </section>
 <section class="module-page placeholder-page" id="pcPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / UZAKTAN ERİŞİM</span><h2>PC KONTROLÜ</h2></div></div><div class="feature-panel"><span class="feature-icon">▣</span><h3>Bilgisayar bağlantısı</h3><p>Uzaktan ekran görüntüsü ve kontrol modülü için PC ajanı ve güvenli eşleştirme kurulacak.</p><span class="coming-tag">KURULUM BEKLİYOR</span></div></section>
-<section class="module-page placeholder-page" id="healthPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL TAKİP</span><h2>NOVA HEALTH</h2></div></div><div class="feature-panel"><span class="feature-icon">♡</span><h3>Sağlık merkezi</h3><p>Saat ve telefon verileri, izin verdiğin bağlantılar kurulduğunda burada kategorilere ayrılacak.</p><span class="coming-tag">CİHAZ BAĞLANTISI BEKLİYOR</span></div></section>
+<section class="module-page health-page" id="healthPage">
+ <div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL TAKİP</span><h2>NOVA HEALTH</h2></div></div>
+ <div class="health-topline"><div><span class="health-live-dot"></span> VÜCUT HARİTASI <small>· Kişisel takip merkezi</small></div><span class="health-connection">● CİHAZ BAĞLANTISI BEKLİYOR</span></div>
+ <div class="health-layout">
+  <div class="body-card">
+   <div class="body-card-head"><b>İNSAN VÜCUDU</b><span>Ölçüm bölgesini seç</span></div>
+   <div class="body-stage">
+    <div class="body-aura"></div>
+    <svg class="human-outline" viewBox="0 0 300 570" role="img" aria-label="Önden insan vücudu şeması">
+     <defs><linearGradient id="bodyGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cecff"/><stop offset=".55" stop-color="#278dff"/><stop offset="1" stop-color="#1b4fa7"/></linearGradient></defs>
+     <g fill="#0b2340" fill-opacity=".82" stroke="url(#bodyGlow)" stroke-width="2.2" stroke-linejoin="round">
+      <circle cx="150" cy="48" r="29"/><path d="M132 78 L130 96 Q105 98 88 116 L66 188 Q60 207 75 213 Q89 218 96 198 L112 150 L119 225 L107 315 L119 385 L108 490 Q105 515 125 516 Q143 517 146 493 L158 390 L170 493 Q174 518 193 516 Q212 514 207 490 L195 385 L193 315 L181 225 L188 150 L204 198 Q211 218 226 213 Q241 207 234 188 L212 116 Q195 98 170 96 L168 78 Z"/>
+      <path d="M119 104 Q150 122 181 104 M119 225 Q150 242 181 225 M107 315 Q150 331 193 315" fill="none" opacity=".55"/>
+      <path d="M150 117 L150 220 M150 220 L150 310" fill="none" opacity=".35" stroke-dasharray="4 7"/>
+     </g>
+     <path d="M150 135 C136 123 122 139 132 153 L150 171 L168 153 C178 139 164 123 150 135Z" fill="#32d9ff" opacity=".8" filter="drop-shadow(0 0 8px #27cfff)"/>
+    </svg>
+    <button class="health-point point-head" data-health="temp" aria-label="Vücut sıcaklığı"><i></i><span>ISI</span></button>
+    <button class="health-point point-chest" data-health="heart" aria-label="Kalp ritmi"><i></i><span>KALP</span></button>
+    <button class="health-point point-arm" data-health="glucose" aria-label="Kan şekeri sensörü"><i></i><span>GLİKOZ</span></button>
+    <button class="health-point point-wrist" data-health="pulse" aria-label="Bilekten nabız"><i></i><span>NABIZ</span></button>
+    <button class="health-point point-finger" data-health="oxygen" aria-label="Kandaki oksijen"><i></i><span>SpO₂</span></button>
+    <div class="body-scan-line"></div>
+   </div>
+   <div class="body-card-foot">Mavi işaretler ölçüm bölgelerini gösterir. Veriler bağlı cihazlardan alınır.</div>
+  </div>
+  <div class="health-side">
+   <div class="health-focus" id="healthFocus"><span class="focus-kicker">SEÇİLİ ÖLÇÜM</span><div class="focus-icon">✧</div><h3 id="healthFocusTitle">Vücut verileri</h3><p id="healthFocusText">İnsan vücudundaki bir noktaya dokunarak ölçüm bilgisini görüntüle.</p><span class="health-wait" id="healthFocusStatus">VERİ BEKLENİYOR</span></div>
+   <div class="health-metrics">
+    <div class="health-metric"><span>♡</span><div><b>Nabız</b><small>Bilek sensörü</small></div><strong>-- <small>BPM</small></strong></div>
+    <div class="health-metric"><span>⌁</span><div><b>Kalp ritmi</b><small>Uyumlu saat</small></div><strong>--</strong></div>
+    <div class="health-metric"><span>◉</span><div><b>Kan oksijeni</b><small>SpO₂ sensörü</small></div><strong>-- <small>%</small></strong></div>
+    <div class="health-metric"><span>◌</span><div><b>Vücut sıcaklığı</b><small>Destekli sensör</small></div><strong>-- <small>°C</small></strong></div>
+    <div class="health-metric"><span>◈</span><div><b>Kan şekeri</b><small>CGM sensörü gerekir</small></div><strong>-- <small>mg/dL</small></strong></div>
+   </div>
+  </div>
+ </div>
+ <div class="health-bottom-grid">
+  <div class="health-summary"><span>☾</span><div><b>UYKU</b><small>Uyku takibi bağlantısı bekleniyor</small></div><strong>--</strong></div>
+  <div class="health-summary"><span>⌁</span><div><b>AKTİVİTE</b><small>Adım ve hareket verileri bekleniyor</small></div><strong>--</strong></div>
+  <div class="health-summary"><span>✧</span><div><b>ENERJİ</b><small>Günlük eğilim özeti bekleniyor</small></div><strong>--</strong></div>
+ </div>
+ <p class="health-disclaimer">Bu ekran takip arayüzüdür; tıbbi tanı koymaz. Ölçüm değerleri yalnızca uyumlu cihazlardan bağlantı ve izin verildiğinde gösterilir.</p>
+</section>
 <section class="hero assistant-view" id="assistantPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KOMUTA MERKEZİ</span><h2>ASİSTAN</h2></div></div><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
 <details style="width:min(420px,100%);margin:0 auto 10px;text-align:left"><summary style="cursor:pointer;color:#7da9cc;font-size:11px;list-style:none;text-align:center">＋ Bilgisayar bağlantısı</summary><div class="pair-tools"><input id="pair" type="password" placeholder="Bilgisayar eşleştirme kodu" autocomplete="off" style="min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn">Bağlan</button></div></details><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
 </section>
@@ -249,5 +341,22 @@ function loadVoices(){const select=$('voiceChoice');if(!select)return;const curr
 function setListening(on){listening=on;statusEl.textContent=on?'Dinliyorum':'Mikrofon kapalı';statusEl.classList.toggle('on',on);orb.classList.toggle('listening',on);headline.textContent=on?'Sizi dinliyorum, efendim.':'Sistemleriniz hazır, efendim.';subline.textContent=on?'“NOVA” diye seslenin, ardından komutunuzu iletin.':'Komutunuz için mikrofonu etkinleştirin.';$('listen').disabled=on;$('stop').disabled=!on}
 function start(){if(!SpeechRecognition){addMessage('Bu tarayıcı canlı ses tanımayı desteklemiyor. Android için Chrome, bilgisayar için Chrome veya Edge deneyebilirsin.');return}if(listening)return;recognition=new SpeechRecognition();recognition.lang='tr-TR';recognition.continuous=true;recognition.interimResults=false;recognition.onstart=()=>setListening(true);recognition.onresult=e=>{const result=e.results[e.results.length-1];if(!result.isFinal)return;const heard=result[0].transcript.trim();if(!wakeArmed){if(heard.toLocaleLowerCase('tr-TR').includes('nova')){wakeArmed=true;addMessage('Buradayım. Seni dinliyorum.');speak('Buradayım, söyle.');}return;}wakeArmed=false;respond(heard)};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setListening(false);addMessage('Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofon iznini açmalısın.')}};recognition.onend=()=>{if(listening&&!processing&&!speechSynthesis.speaking){try{recognition.start()}catch(e){}}};try{recognition.start()}catch(e){setListening(false);addMessage('Mikrofon başlatılamadı. Sayfayı yenileyip yeniden dene.')}} 
 function stop(){setListening(false);wakeArmed=false;if(recognition){recognition.onend=null;recognition.stop();recognition=null}if('speechSynthesis'in window)window.speechSynthesis.cancel()}
-$('pairBtn').addEventListener('click',()=>{const v=$('pair').value.trim();if(!v)return;sessionStorage.setItem('wa_token',v);$('pair').value='';addMessage('Eşleştirme kodu bu sekme için kaydedildi. Bağlantıyı test etmek için mesaj gönderebilirsin.');});$('listen').addEventListener('click',start);$('stop').addEventListener('click',stop);$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('text').value.trim();if(v){$('text').value='';respond(v)}});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('pairBtn').addEventListener('click',()=>{const v=$('pair').value.trim();if(!v)return;sessionStorage.setItem('wa_token',v);$('pair').value='';addMessage('Eşleştirme kodu bu sekme için kaydedildi. Bağlantıyı test etmek için mesaj gönderebilirsin.');});$('listen').addEventListener('click',start);$('stop').addEventListener('click',stop);$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('text').value.trim();if(v){$('text').value='';respond(v)}});
+const healthDetails={
+ pulse:{title:'Nabız · Bilek',text:'Kalp atış hızın, uyumlu saat veya bileklik sensöründen alınır. NOVA cihaz bağlantısı kurulunca ölçüm geçmişini gösterebilir.'},
+ heart:{title:'Kalp ritmi · Göğüs',text:'Kalp ritmi ve varsa EKG kayıtları yalnızca bu özelliği destekleyen uyumlu cihazlardan alınır. Bu ekran EKG ölçümü yapmaz.'},
+ oxygen:{title:'Kan oksijeni · Parmak',text:'SpO₂ değeri uyumlu optik sensörden alınır. Telefon ekranına dokunmak oksijen seviyesini ölçmez.'},
+ temp:{title:'Vücut sıcaklığı · Alın',text:'Sıcaklık verisi ölçüm yapabilen uyumlu bir sensör gerektirir. Her akıllı saat bu ölçümü desteklemez.'},
+ glucose:{title:'Kan şekeri · Üst kol sensörü',text:'Sürekli glikoz ölçümü için uyumlu CGM sensörü ve üreticisinin veri paylaşım bağlantısı gerekir. NOVA tek başına kan şekeri ölçemez.'}
+};
+document.querySelectorAll('.health-point').forEach(point=>point.addEventListener('click',()=>{
+ const detail=healthDetails[point.dataset.health];if(!detail)return;
+ document.querySelectorAll('.health-point').forEach(p=>p.classList.remove('active'));
+ point.classList.add('active');
+ $('healthFocusTitle').textContent=detail.title;
+ $('healthFocusText').textContent=detail.text;
+ $('healthFocusStatus').textContent='CİHAZ BAĞLANTISI BEKLİYOR';
+}));
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
