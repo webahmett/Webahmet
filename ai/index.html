@@ -225,6 +225,19 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
   .health-page,.module-page { contain:content; }
 }
 
+
+/* Anatomically balanced NOVA body illustration */
+.body-stage{height:500px;min-height:460px;max-height:72vh;display:flex;align-items:center;justify-content:center}
+.human-outline{display:block;height:96%;width:auto;max-height:480px;max-width:76%;object-fit:contain;flex:none;filter:drop-shadow(0 0 10px #168dff40)}
+.body-aura{width:205px;height:410px;max-height:88%;box-shadow:0 0 24px #087cff12,inset 0 0 22px #087cff0d}
+.point-head{left:calc(50% + 22px);top:9%}
+.point-chest{left:calc(50% + 43px);top:34%}
+.point-arm{left:calc(50% - 127px);top:34%}
+.point-wrist{left:calc(50% + 75px);top:53%}
+.point-finger{left:calc(50% - 120px);top:64%}
+@media(max-width:720px){.body-stage{height:460px;min-height:440px;max-height:none}.human-outline{height:94%;max-width:78%}.body-aura{height:390px;width:185px}.point-head{left:calc(50% + 16px)}.point-chest{left:calc(50% + 37px)}.point-arm{left:calc(50% - 119px)}.point-wrist{left:calc(50% + 66px)}.point-finger{left:calc(50% - 113px)}}
+@media(max-width:390px){.body-stage{height:430px;min-height:420px}.human-outline{height:92%;max-width:80%}.health-point{font-size:8px;padding:5px 7px}.point-arm{left:calc(50% - 112px)}.point-finger{left:calc(50% - 107px)}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -267,15 +280,30 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
    <div class="body-card-head"><b>İNSAN VÜCUDU</b><span>Ölçüm bölgesini seç</span></div>
    <div class="body-stage">
     <div class="body-aura"></div>
-    <svg class="human-outline" viewBox="0 0 300 570" role="img" aria-label="Önden insan vücudu şeması">
-     <defs><linearGradient id="bodyGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cecff"/><stop offset=".55" stop-color="#278dff"/><stop offset="1" stop-color="#1b4fa7"/></linearGradient></defs>
-     <g fill="#0b2340" fill-opacity=".82" stroke="url(#bodyGlow)" stroke-width="2.2" stroke-linejoin="round">
-      <circle cx="150" cy="48" r="29"/><path d="M132 78 L130 96 Q105 98 88 116 L66 188 Q60 207 75 213 Q89 218 96 198 L112 150 L119 225 L107 315 L119 385 L108 490 Q105 515 125 516 Q143 517 146 493 L158 390 L170 493 Q174 518 193 516 Q212 514 207 490 L195 385 L193 315 L181 225 L188 150 L204 198 Q211 218 226 213 Q241 207 234 188 L212 116 Q195 98 170 96 L168 78 Z"/>
-      <path d="M119 104 Q150 122 181 104 M119 225 Q150 242 181 225 M107 315 Q150 331 193 315" fill="none" opacity=".55"/>
-      <path d="M150 117 L150 220 M150 220 L150 310" fill="none" opacity=".35" stroke-dasharray="4 7"/>
-     </g>
-     <path d="M150 135 C136 123 122 139 132 153 L150 171 L168 153 C178 139 164 123 150 135Z" fill="#32d9ff" opacity=".8" filter="drop-shadow(0 0 8px #27cfff)"/>
-    </svg>
+    <svg class="human-outline" viewBox="0 0 300 570" role="img" aria-label="Önden, simetrik insan vücudu anatomik şeması">
+ <defs>
+  <linearGradient id="bodyGlow" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#b5f5ff"/><stop offset=".48" stop-color="#329cff"/><stop offset="1" stop-color="#1760b5"/></linearGradient>
+  <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c61"/><stop offset="1" stop-color="#071a31"/></linearGradient>
+  <filter id="bodySoftGlow" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <g fill="#168dff" opacity=".16" filter="url(#bodySoftGlow)">
+  <path d="M150 83 C119 83 94 91 78 111 L48 194 Q40 219 59 227 Q76 233 84 211 L108 151 L113 242 L119 315 L105 493 Q103 521 127 523 Q148 524 151 496 L160 365 L169 496 Q172 524 194 523 Q218 521 215 493 L201 315 L187 242 L192 151 L216 211 Q224 233 241 227 Q260 219 252 194 L222 111 C206 91 181 83 150 83Z"/>
+ </g>
+ <g fill="url(#bodyFill)" stroke="url(#bodyGlow)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="150" cy="48" r="29"/>
+  <path d="M137 77 L137 94 L163 94 L163 77" />
+  <path d="M137 91 C119 91 101 97 85 109 L61 178 Q53 200 59 218 Q64 231 77 229 Q88 227 93 210 L112 157 L116 239 L111 302 Q109 316 119 326 L111 490 Q108 520 129 522 Q149 524 152 497 L160 365 L168 497 Q171 524 191 522 Q212 520 209 490 L201 326 Q211 316 189 239 L188 157 L207 210 Q212 227 223 229 Q236 231 241 218 Q247 200 239 178 L215 109 C199 97 181 91 163 91Z"/>
+ </g>
+ <g fill="none" stroke="#67cfff" stroke-width="1.5" stroke-linecap="round" opacity=".42">
+  <path d="M112 111 Q150 132 188 111"/>
+  <path d="M116 239 Q150 253 184 239"/>
+  <path d="M119 326 Q150 338 181 326"/>
+  <path d="M150 132 L150 319" stroke-dasharray="4 8" opacity=".5"/>
+  <path d="M120 355 L113 475 M180 355 L187 475" opacity=".28"/>
+ </g>
+ <path d="M150 150 C137 136 121 149 132 165 L150 181 L168 165 C179 149 163 136 150 150Z" fill="#48e6ff" stroke="#a6f7ff" stroke-width="1.4"/>
+ <path d="M150 185 C143 198 143 210 150 221 C157 210 157 198 150 185Z" fill="#279dff" opacity=".6"/>
+</svg>
     <button class="health-point point-head" data-health="temp" aria-label="Vücut sıcaklığı"><i></i><span>ISI</span></button>
     <button class="health-point point-chest" data-health="heart" aria-label="Kalp ritmi"><i></i><span>KALP</span></button>
     <button class="health-point point-arm" data-health="glucose" aria-label="Kan şekeri sensörü"><i></i><span>GLİKOZ</span></button>
