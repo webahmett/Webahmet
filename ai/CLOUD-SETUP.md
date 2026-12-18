@@ -2,7 +2,17 @@
 
 NOVA arayüzü GitHub Pages'te kalır. Gemini bağlantısı Cloudflare Workers üzerinde çalışır; Gemini API anahtarı tarayıcıya veya GitHub deposuna konmaz.
 
+## Tek tıkla dağıtım
+
+Bilgisayara Node.js kurmadan, depodaki `ai` klasörünü Cloudflare'a aktarmak için şu bağlantıyı kullan:
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/webahmett/Webahmet/tree/main/ai)
+
+Cloudflare hesabına giriş yapman ve GitHub erişimini onaylaman istenir. Proje ayarlarında Worker adını `nova-cloud-api` olarak bırak; kaynak dizin `ai` olmalı. Dağıtımı tamamladıktan sonra aşağıdaki gizli anahtarları ekle.
+
 ## Cloudflare üzerinden kurulum (bilgisayara Node.js kurmadan)
+
+Tek tık bağlantısı açılmazsa alternatif yol:
 
 1. Cloudflare hesabına giriş yap: https://dash.cloudflare.com/
 2. **Workers & Pages** → **Create** → **Create Worker** seç.
