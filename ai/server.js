@@ -16,11 +16,22 @@ async function openai(message){if(!process.env.OPENAI_API_KEY)throw Error("ChatG
 async function gemini(message){if(!process.env.GEMINI_API_KEY)throw Error("Gemini API bağlantısı henüz yapılandırılmadı. GEMINI_API_KEY sunucu ortam değişkenini ekleyin.");const model=process.env.GEMINI_MODEL||"gemini-2.0-flash";const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(process.env.GEMINI_API_KEY),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"ZORUNLU DİL: Yalnızca Türkçe yanıt ver. İngilizce veya başka dil kullanma. Türkçe karakterleri doğru kullan. Harici eylem yaptığını iddia etme.\n\n"+message}]}]})});const d=await r.json();if(!r.ok)throw Error(d.error?.message||"Gemini API isteği başarısız.");return d.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n")||"Yanıt alınamadı."}
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost");
- if(req.method==="GET"&&url.pathname==="/api/health")return send(res,200,{ok:true,model:MODEL,providers:{local:true,chatgpt:!!process.env.OPENAI_API_KEY,gemini:!!process.env.GEMINI_API_KEY,search:!!process.env.BRAVE_SEARCH_API_KEY}});
+ if(req.method==="GET"&&url.pathname==="/api/health")return send(res,200,{ok:true,model:MODEL,providers:{local:true,chatgpt:!!process.env.OPENAI_API_KEY,gemini:!!process.env.GEMINI_API_KEY,search:!!process.env.BRAVE_SEARCH_API_KEY,smartthings:!!process.env.SMARTTHINGS_TOKEN}});
  if(req.method==="POST"&&url.pathname.startsWith("/api/")){
   if(req.headers["x-webahmet-token"]!==TOKEN)return send(res,401,{error:"Eşleştirme kodu hatalı."});
   try{
-   const b=await readBody(req),message=String(b.message||"").trim();
+   const b=await readBody(req);
+   if(url.pathname==="/api/smartthings/devices"||url.pathname==="/api/smartthings/status"){
+    if(!process.env.SMARTTHINGS_TOKEN)throw Error("SmartThings erişim anahtarı sunucuda tanımlı değil.");
+    const deviceId=String(b.deviceId||"").trim();
+    if(url.pathname==="/api/smartthings/status"&&!/^[a-f0-9-]{16,64}$/i.test(deviceId))return send(res,400,{error:"Geçersiz cihaz kimliği."});
+    const apiPath=url.pathname==="/api/smartthings/devices"?"/v1/devices":"/v1/devices/"+encodeURIComponent(deviceId)+"/status";
+    const st=await fetch("https://api.smartthings.com"+apiPath,{headers:{Authorization:"Bearer "+process.env.SMARTTHINGS_TOKEN,Accept:"application/json"}});
+    const data=await st.json().catch(()=>({}));
+    if(!st.ok)return send(res,st.status,{error:data.message||data.error||"SmartThings isteği başarısız."});
+    return send(res,200,data);
+   }
+   const message=String(b.message||"").trim();
    if(!message||message.length>5000)return send(res,400,{error:"Mesaj boş veya çok uzun."});
    if(url.pathname==="/api/chat")return send(res,200,{reply:await ollama(message),provider:"local"});
    if(url.pathname==="/api/ask"){
