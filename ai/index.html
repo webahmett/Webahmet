@@ -67,9 +67,9 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 .floor-map{min-height:410px;position:relative;overflow:hidden;border:1px solid #23618c;border-radius:22px;padding:38px 16px 16px;background:linear-gradient(145deg,#0b2741dd,#061426ee);box-shadow:inset 0 0 45px #087cff18,0 18px 50px #00101f88;display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr .9fr;gap:8px}
 .map-topline{position:absolute;top:14px;left:17px;right:17px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#6fbde7}
 .room{position:relative;border:1px solid #3a83aa88;border-radius:13px;background:linear-gradient(145deg,#123b5866,#0a213766);min-height:135px;padding:12px;box-shadow:inset 0 0 24px #168cff0c}.room b{font-size:9px;letter-spacing:1.3px;color:#83c9ed}
-.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.workroom{grid-column:1;grid-row:2}.utility{grid-column:2;grid-row:2}
+.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.utility{grid-column:2;grid-row:2}.home-pin{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;border-color:#8af5ff;background:radial-gradient(circle,#155b86,#08223dee);box-shadow:0 0 28px #37ddeb88}
 .device-pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;border:1px solid #38cfff88;border-radius:12px;padding:8px 6px;background:#08223bdd;color:#8ceaff;font-size:21px;box-shadow:0 0 18px #087cff33;cursor:pointer;animation:pinPulse 3s ease-in-out infinite}
-.device-pin small{font-size:7px;letter-spacing:1px;color:#d7f7ff}.tv-pin{left:14px;bottom:17px}.speaker-pin{right:14px;top:42px}.phone-pin{left:50%;top:48%;transform:translate(-50%,-50%)}.pc-pin{left:22px;bottom:18px}.washer-pin{right:17px;bottom:17px}
+.device-pin small{font-size:7px;letter-spacing:1px;color:#d7f7ff}.tv-pin{left:14px;bottom:17px}.phone-pin{left:18px;top:58px}.pc-pin{right:16px;bottom:17px}.washer-pin{right:17px;bottom:17px}
 .map-scan{position:absolute;inset:38px 0 0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#37ddeb0b 48%,#37ddeb22 50%,transparent 54%);transform:translateX(-100%);animation:mapSweep 7s linear infinite}
 .device-panel{border:1px solid #245477;border-radius:20px;background:#091c30d9;padding:14px;display:flex;flex-direction:column;gap:8px}.panel-title{font-size:9px;letter-spacing:1.8px;color:#75c8ee;margin:2px 0 5px}
 .device-row{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;text-align:left;border:1px solid #1d4667;border-radius:12px;padding:10px;background:#0c2740;color:#e7f7ff;cursor:pointer}
@@ -296,18 +296,19 @@ body:not(.show-house):not(.show-pc):not(.show-health):not(.show-assistant) #modu
  <div class="house-layout">
   <div class="floor-map">
    <div class="map-topline"><span>EV PLANI</span><span>2D HOLOGRAM</span></div>
-   <div class="room living"><b>SALON</b><button class="device-pin tv-pin" data-device="Televizyon" type="button">▣<small>TV</small></button><button class="device-pin speaker-pin" data-device="Google Home" type="button">◉<small>HOME</small></button></div>
-   <div class="room bedroom"><b>ODA</b><button class="device-pin phone-pin" data-device="Telefon" type="button">▯<small>TELEFON</small></button></div>
-   <div class="room workroom"><b>ÇALIŞMA ODASI</b><button class="device-pin pc-pin" data-device="Bilgisayar" type="button">▣<small>PC</small></button></div>
-   <div class="room utility"><b>ÇAMAŞIR ALANI</b><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button">▤<small>MAKİNE</small></button></div>
+   <div class="room living"><b>SALON</b><button class="device-pin tv-pin" data-device="Televizyon" type="button">▣<small>TV</small></button></div>
+   <div class="room bedroom"><b>ODAN</b><button class="device-pin phone-pin" data-device="Telefon" type="button">▯<small>TELEFON</small></button><button class="device-pin pc-pin" data-device="Bilgisayar" type="button">▣<small>PC</small></button></div>
+   
+   <div class="room utility"><b>MUTFAK</b><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button">▤<small>MAKİNE</small></button></div>
+   <button class="device-pin home-pin" data-device="Google Home" type="button">◉<small>HOME</small></button>
    <div class="map-scan"></div>
   </div>
   <aside class="device-panel"><div class="panel-title">CİHAZ KATEGORİLERİ</div>
-   <button class="device-row" data-device="Bilgisayar"><span>▣</span><b>Bilgisayar</b><small>Konum: düzenlenecek</small></button>
-   <button class="device-row" data-device="Televizyon"><span>▣</span><b>Televizyon</b><small>Konum: düzenlenecek</small></button>
-   <button class="device-row" data-device="Çamaşır makinesi"><span>▤</span><b>Çamaşır makinesi</b><small>Konum: düzenlenecek</small></button>
-   <button class="device-row" data-device="Google Home"><span>◉</span><b>Google Home</b><small>Konum: düzenlenecek</small></button>
-   <button class="device-row" data-device="Telefon"><span>▯</span><b>Telefon</b><small>İzinli konum paylaşımı</small></button>
+   <button class="device-row" data-device="Bilgisayar"><span>▣</span><b>Bilgisayar</b><small>Konum: Odan</small></button>
+   <button class="device-row" data-device="Televizyon"><span>▣</span><b>Televizyon</b><small>Konum: Salon</small></button>
+   <button class="device-row" data-device="Çamaşır makinesi"><span>▤</span><b>Çamaşır makinesi</b><small>Konum: Mutfak</small></button>
+   <button class="device-row" data-device="Google Home"><span>◉</span><b>Google Home</b><small>Konum: Evin merkezi</small></button>
+   <button class="device-row" data-device="Telefon"><span>▯</span><b>Telefon</b><small>Konum: Odan</small></button>
    <div class="device-info" id="deviceInfo">Haritadaki bir cihaza dokunarak ayrıntılarını görüntüle.</div>
   </aside>
  </div>
