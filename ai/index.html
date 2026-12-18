@@ -269,6 +269,17 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
   .boot-screen {transition:none!important}
 }
 
+
+/* Reliable section navigation: explicit page visibility states */
+#moduleHub{display:grid}
+.module-page{display:none!important}
+.module-page.visible{display:block!important;opacity:1;transform:none}
+body.show-house #moduleHub,body.show-pc #moduleHub,body.show-health #moduleHub,body.show-assistant #moduleHub{display:none!important}
+body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage{display:block!important;opacity:1;transform:none}
+body.show-house #pcPage,body.show-house #healthPage,body.show-pc #housePage,body.show-pc #healthPage,body.show-health #housePage,body.show-health #pcPage{display:none!important}
+body.show-assistant #assistantPage{display:flex!important}
+body.show-house #assistantPage,body.show-pc #assistantPage,body.show-health #assistantPage{display:none!important}
+body:not(.show-house):not(.show-pc):not(.show-health):not(.show-assistant) #moduleHub{display:grid!important}
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -373,24 +384,37 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
 <script>
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
 const moduleCards=[...document.querySelectorAll('.orbit-card')];
+const moduleStates=['show-house','show-pc','show-health','show-assistant'];
+let moduleTimer=null;
 function openModule(name,card){
- document.body.classList.add('module-launching');
- const go=()=>{
-  document.body.classList.remove('module-launching','show-house','show-pc','show-health','show-assistant');
+ const allowed=['house','pc','health','assistant'];
+ if(!allowed.includes(name))return;
+ if(moduleTimer)clearTimeout(moduleTimer);
+ document.body.classList.remove('module-launching');
+ moduleCards.forEach(x=>x.classList.remove('selected'));
+ if(card){card.classList.add('selected');document.body.classList.add('module-launching')}
+ moduleTimer=setTimeout(()=>{
+  document.body.classList.remove(...moduleStates,'module-launching');
   document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
-  if(name==='house'){document.body.classList.add('show-house');$('housePage').classList.add('visible')}
-  else if(name==='pc'){document.body.classList.add('show-pc');$('pcPage').classList.add('visible')}
-  else if(name==='health'){document.body.classList.add('show-health');$('healthPage').classList.add('visible')}
-  else document.body.classList.add('show-assistant');
+  const page={house:'housePage',pc:'pcPage',health:'healthPage'}[name];
+  if(page){
+   document.body.classList.add('show-'+name);
+   const target=$(page);
+   if(target)target.classList.add('visible');
+  }else{
+   document.body.classList.add('show-assistant');
+  }
   moduleCards.forEach(x=>x.classList.remove('selected'));
- };
- if(card){card.classList.add('selected');setTimeout(go,650)}else{const core=document.querySelector('.module-core');if(core){core.style.transform='translate(-50%,-50%) scale(1.75)';core.style.opacity='0';setTimeout(()=>{core.style.transform='';core.style.opacity=''},560)}setTimeout(go,560)}
+  moduleTimer=null;
+ },card?220:80);
 }
-moduleCards.forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card)));document.querySelector('.module-core')?.addEventListener('click',()=>openModule('assistant',null));
+document.querySelectorAll('[data-open]').forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card.classList.contains('orbit-card')?card:null)));
 document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
- document.body.classList.remove('show-house','show-pc','show-health','show-assistant','module-launching');
+ if(moduleTimer)clearTimeout(moduleTimer);
+ document.body.classList.remove(...moduleStates,'module-launching');
  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
  moduleCards.forEach(x=>x.classList.remove('selected'));
+ moduleTimer=null;
 }));
 document.querySelectorAll('[data-device]').forEach(el=>el.addEventListener('click',()=>{
  const name=el.dataset.device;
