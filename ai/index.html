@@ -51,6 +51,48 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.ambient .beam{opacity:.08}}
 
 
+
+/* Categorized holographic command center */
+.module-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:clamp(26px,7vh,70px) auto 22px}
+.module-card{position:relative;isolation:isolate;overflow:hidden;min-height:154px;border:1px solid #236092;border-radius:22px;padding:20px;text-align:left;color:#eaf8ff;background:linear-gradient(145deg,#102e4ddd,#071a2ddd);box-shadow:inset 0 1px #ffffff12,0 12px 38px #00132966;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.module-card:before{content:"";position:absolute;inset:-80% 25% 20% -30%;z-index:-1;background:radial-gradient(circle,#168cff55,transparent 65%);animation:moduleAura 7s ease-in-out infinite alternate}
+.module-card:hover{transform:translateY(-5px) scale(1.015);border-color:#4ce9ff;box-shadow:0 0 28px #087cff44,inset 0 1px #ffffff22}
+.module-symbol{font-size:34px;color:#69eaff;text-shadow:0 0 18px #168cff;line-height:1}.module-name{font-size:14px;font-weight:850;letter-spacing:1.3px}.module-card small{font-size:11px;color:#9abbd8}
+.module-glow{position:absolute;width:100px;height:100px;right:-30px;bottom:-48px;border:1px solid #37ddeb66;border-radius:50%;box-shadow:0 0 30px #168cff33}
+.module-page{display:none;width:100%;margin:22px auto 30px;opacity:0;transform:translateY(18px) scale(.98)}
+.module-page.visible{display:block;animation:pageEnter .55s cubic-bezier(.2,.8,.2,1) forwards}
+.page-heading{display:flex;align-items:center;gap:14px;margin:20px 0 22px}.page-heading h2{font-size:clamp(22px,5vw,30px);letter-spacing:2px;margin:4px 0 0}.eyebrow{font-size:9px;letter-spacing:2px;color:#6fbee9}
+.back-module{border:1px solid #27557a;border-radius:12px;background:#0b2137;color:#ccefff;padding:10px 12px;font-size:11px;cursor:pointer;white-space:nowrap}.live-dot{margin-left:auto;font-size:9px;letter-spacing:1px;color:#7ee8bd}
+.house-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:14px;align-items:stretch}
+.floor-map{min-height:410px;position:relative;overflow:hidden;border:1px solid #23618c;border-radius:22px;padding:38px 16px 16px;background:linear-gradient(145deg,#0b2741dd,#061426ee);box-shadow:inset 0 0 45px #087cff18,0 18px 50px #00101f88;display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr .9fr;gap:8px}
+.map-topline{position:absolute;top:14px;left:17px;right:17px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#6fbde7}
+.room{position:relative;border:1px solid #3a83aa88;border-radius:13px;background:linear-gradient(145deg,#123b5866,#0a213766);min-height:135px;padding:12px;box-shadow:inset 0 0 24px #168cff0c}.room b{font-size:9px;letter-spacing:1.3px;color:#83c9ed}
+.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.workroom{grid-column:1;grid-row:2}.utility{grid-column:2;grid-row:2}
+.device-pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;border:1px solid #38cfff88;border-radius:12px;padding:8px 6px;background:#08223bdd;color:#8ceaff;font-size:21px;box-shadow:0 0 18px #087cff33;cursor:pointer;animation:pinPulse 3s ease-in-out infinite}
+.device-pin small{font-size:7px;letter-spacing:1px;color:#d7f7ff}.tv-pin{left:14px;bottom:17px}.speaker-pin{right:14px;top:42px}.phone-pin{left:50%;top:48%;transform:translate(-50%,-50%)}.pc-pin{left:22px;bottom:18px}.washer-pin{right:17px;bottom:17px}
+.map-scan{position:absolute;inset:38px 0 0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#37ddeb0b 48%,#37ddeb22 50%,transparent 54%);transform:translateX(-100%);animation:mapSweep 7s linear infinite}
+.device-panel{border:1px solid #245477;border-radius:20px;background:#091c30d9;padding:14px;display:flex;flex-direction:column;gap:8px}.panel-title{font-size:9px;letter-spacing:1.8px;color:#75c8ee;margin:2px 0 5px}
+.device-row{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;text-align:left;border:1px solid #1d4667;border-radius:12px;padding:10px;background:#0c2740;color:#e7f7ff;cursor:pointer}
+.device-row>span{grid-row:1/3;color:#55dcff;font-size:20px}.device-row b{font-size:11px}.device-row small{font-size:9px;color:#91b3ce}.device-row:focus,.device-row:hover{border-color:#37ddeb}
+.device-info{margin-top:auto;border:1px dashed #28648a;border-radius:12px;padding:12px;color:#9cc9e3;font-size:10px;line-height:1.5}
+.module-note{font-size:10px;line-height:1.6;color:#7e9db8;margin:12px 4px}
+.feature-panel{min-height:260px;border:1px solid #23577d;border-radius:22px;background:radial-gradient(circle at 50% 0,#1262a544,transparent 60%),#091b2e;padding:30px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.feature-icon{font-size:48px;color:#65e6ff;text-shadow:0 0 25px #168cff}.feature-panel h3{font-size:18px;margin:14px 0 6px}.feature-panel p{font-size:12px;line-height:1.7;color:#a4c3dc;max-width:440px}.coming-tag{margin-top:12px;border:1px solid #32759a;border-radius:99px;padding:8px 12px;font-size:9px;letter-spacing:1.5px;color:#7be7ff}
+.assistant-view{display:none}.assistant-view.active{display:flex;animation:pageEnter .55s forwards}
+body.show-assistant .module-hub{display:none}body.show-assistant .assistant-view{display:flex}body.show-assistant .chat{display:block}body.show-assistant .module-page{display:none!important}body.show-assistant .dashboard{display:none!important}
+body.show-house .module-hub,body.show-pc .module-hub,body.show-health .module-hub{display:none}
+body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage{display:block}
+body.show-house #housePage.visible,body.show-pc #pcPage.visible,body.show-health #healthPage.visible{animation:pageEnter .55s forwards}
+body.show-house .hero,body.show-pc .hero,body.show-health .hero,body.show-house .chat,body.show-pc .chat,body.show-health .chat{display:none}
+body.show-house .dashboard,body.show-pc .dashboard,body.show-health .dashboard{display:none!important}
+body:not(.show-assistant) .chat{display:none}
+body.module-launching .module-card.selected{transform:scale(1.16);opacity:0;filter:blur(5px)}
+body.module-launching .module-hub{perspective:800px}
+@keyframes moduleAura{to{transform:translate(25%,18%) scale(1.4);opacity:.45}}@keyframes pageEnter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 12px #087cff33}50%{box-shadow:0 0 24px #37ddeb77}}@keyframes mapSweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@media(max-width:620px){.module-hub{gap:10px;margin:22px auto}.module-card{min-height:132px;padding:15px;border-radius:17px}.module-symbol{font-size:29px}.house-layout{grid-template-columns:1fr}.floor-map{min-height:360px}.device-panel{display:grid;grid-template-columns:1fr 1fr}.panel-title,.device-info{grid-column:1/-1}.device-row{padding:9px 7px}}
+@media(prefers-reduced-motion:reduce){.module-card,.module-page,.map-scan,.device-pin{animation:none!important;transition:none!important}}
+
 /* Minimal cockpit + cinematic activation */
 .top .brand small,.hero h1,.hero p,.hint,.dashboard,.section-label,.privacy,.foot{display:none!important}
 .status{font-size:0;width:12px;height:12px;padding:0;border:0;background:#173e60;box-shadow:0 0 12px #168cff55}
@@ -82,7 +124,37 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
-<section class="hero"><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
+<nav class="module-hub" id="moduleHub" aria-label="NOVA kategorileri">
+ <button class="module-card home-module" data-open="house" type="button"><span class="module-symbol">⌂</span><span class="module-name">EVİM</span><small>Akıllı ev haritası</small><i class="module-glow"></i></button>
+ <button class="module-card" data-open="pc" type="button"><span class="module-symbol">▣</span><span class="module-name">PC KONTROLÜ</span><small>Uzaktan bilgisayar</small><i class="module-glow"></i></button>
+ <button class="module-card" data-open="health" type="button"><span class="module-symbol">♡</span><span class="module-name">NOVA HEALTH</span><small>Sağlık ve aktivite</small><i class="module-glow"></i></button>
+ <button class="module-card" data-open="assistant" type="button"><span class="module-symbol">✳</span><span class="module-name">ASİSTAN</span><small>Sesli komut merkezi</small><i class="module-glow"></i></button>
+</nav>
+<section class="module-page" id="housePage" aria-label="Ev haritası">
+ <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>EVİM</h2></div><span class="live-dot">● TASARIM</span></div>
+ <div class="house-layout">
+  <div class="floor-map">
+   <div class="map-topline"><span>EV PLANI</span><span>2D HOLOGRAM</span></div>
+   <div class="room living"><b>SALON</b><button class="device-pin tv-pin" data-device="Televizyon" type="button">▣<small>TV</small></button><button class="device-pin speaker-pin" data-device="Google Home" type="button">◉<small>HOME</small></button></div>
+   <div class="room bedroom"><b>ODA</b><button class="device-pin phone-pin" data-device="Telefon" type="button">▯<small>TELEFON</small></button></div>
+   <div class="room workroom"><b>ÇALIŞMA ODASI</b><button class="device-pin pc-pin" data-device="Bilgisayar" type="button">▣<small>PC</small></button></div>
+   <div class="room utility"><b>ÇAMAŞIR ALANI</b><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button">▤<small>MAKİNE</small></button></div>
+   <div class="map-scan"></div>
+  </div>
+  <aside class="device-panel"><div class="panel-title">CİHAZ KATEGORİLERİ</div>
+   <button class="device-row" data-device="Bilgisayar"><span>▣</span><b>Bilgisayar</b><small>Konum: düzenlenecek</small></button>
+   <button class="device-row" data-device="Televizyon"><span>▣</span><b>Televizyon</b><small>Konum: düzenlenecek</small></button>
+   <button class="device-row" data-device="Çamaşır makinesi"><span>▤</span><b>Çamaşır makinesi</b><small>Konum: düzenlenecek</small></button>
+   <button class="device-row" data-device="Google Home"><span>◉</span><b>Google Home</b><small>Konum: düzenlenecek</small></button>
+   <button class="device-row" data-device="Telefon"><span>▯</span><b>Telefon</b><small>İzinli konum paylaşımı</small></button>
+   <div class="device-info" id="deviceInfo">Haritadaki bir cihaza dokunarak ayrıntılarını görüntüle.</div>
+  </aside>
+ </div>
+ <p class="module-note">Bu harita başlangıç yerleşimidir. Gerçek oda konumlarını senin belirlemen, canlı cihaz durumları içinse ilgili bağlantıların kurulması gerekir.</p>
+</section>
+<section class="module-page placeholder-page" id="pcPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / UZAKTAN ERİŞİM</span><h2>PC KONTROLÜ</h2></div></div><div class="feature-panel"><span class="feature-icon">▣</span><h3>Bilgisayar bağlantısı</h3><p>Uzaktan ekran görüntüsü ve kontrol modülü için PC ajanı ve güvenli eşleştirme kurulacak.</p><span class="coming-tag">KURULUM BEKLİYOR</span></div></section>
+<section class="module-page placeholder-page" id="healthPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL TAKİP</span><h2>NOVA HEALTH</h2></div></div><div class="feature-panel"><span class="feature-icon">♡</span><h3>Sağlık merkezi</h3><p>Saat ve telefon verileri, izin verdiğin bağlantılar kurulduğunda burada kategorilere ayrılacak.</p><span class="coming-tag">CİHAZ BAĞLANTISI BEKLİYOR</span></div></section>
+<section class="hero assistant-view" id="assistantPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KOMUTA MERKEZİ</span><h2>ASİSTAN</h2></div></div><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
 <details style="width:min(420px,100%);margin:0 auto 10px;text-align:left"><summary style="cursor:pointer;color:#7da9cc;font-size:11px;list-style:none;text-align:center">＋ Bilgisayar bağlantısı</summary><div class="pair-tools"><input id="pair" type="password" placeholder="Bilgisayar eşleştirme kodu" autocomplete="off" style="min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn">Bağlan</button></div></details><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
 </section>
 <div class="section-label">SİSTEM DURUMU · CANLI PANEL</div><section class="dashboard" aria-label="NOVA sistem modülleri"><article class="tile"><div class="tile-icon">⌘</div><b>BİLGİSAYAR</b><small><i class="tile-dot"></i>Bağlantı bekleniyor</small></article><article class="tile"><div class="tile-icon">▣</div><b>AKILLI EV</b><small><i class="tile-dot"></i>Entegrasyon bekleniyor</small></article><article class="tile"><div class="tile-icon">♡</div><b>NOVA HEALTH</b><small><i class="tile-dot"></i>Saat bağlantısı bekleniyor</small></article><article class="tile"><div class="tile-icon">✧</div><b>YEREL YAPAY ZEKÂ</b><small><i class="tile-dot"></i>Sunucu bekleniyor</small></article></section>
@@ -92,6 +164,31 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;back
 </main>
 <script>
 const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
+const moduleCards=[...document.querySelectorAll('.module-card')];
+function openModule(name,card){
+ document.body.classList.add('module-launching');
+ const go=()=>{
+  document.body.classList.remove('module-launching','show-house','show-pc','show-health','show-assistant');
+  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+  if(name==='house'){document.body.classList.add('show-house');$('housePage').classList.add('visible')}
+  else if(name==='pc'){document.body.classList.add('show-pc');$('pcPage').classList.add('visible')}
+  else if(name==='health'){document.body.classList.add('show-health');$('healthPage').classList.add('visible')}
+  else document.body.classList.add('show-assistant');
+  moduleCards.forEach(x=>x.classList.remove('selected'));
+ };
+ if(card){card.classList.add('selected');setTimeout(go,420)}else go();
+}
+moduleCards.forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card)));
+document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
+ document.body.classList.remove('show-house','show-pc','show-health','show-assistant','module-launching');
+ document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+ moduleCards.forEach(x=>x.classList.remove('selected'));
+}));
+document.querySelectorAll('[data-device]').forEach(el=>el.addEventListener('click',()=>{
+ const name=el.dataset.device;
+ $('deviceInfo').textContent=name+' seçildi. Haritadaki gerçek oda konumunu kurulum sırasında belirleyeceğiz; canlı kontrol için cihaz bağlantısı gerekir.';
+ document.querySelectorAll('.device-row').forEach(row=>row.style.borderColor=row.dataset.device===name?'#37ddeb':'');
+}));
 let recognition=null, listening=false, wakeArmed=false, processing=false;
 let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;const el=$('bootScreen');if(!el)return;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1900)}document.addEventListener('pointerdown',playBoot,{once:true,capture:true});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
