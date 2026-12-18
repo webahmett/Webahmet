@@ -408,6 +408,42 @@ body:after{animation:starDrift 48s linear infinite!important}
 @media(max-width:520px){#moduleHub.orbit-hub{height:490px!important;min-height:440px!important;margin-top:12px!important}.orbit-card{width:clamp(108px,29vw,132px)!important;min-height:108px!important}.orbit-house{left:23%!important;top:19%!important}.orbit-finance{left:77%!important;top:19%!important}.orbit-pc{left:23%!important;top:80%!important}.orbit-health{left:77%!important;top:80%!important}.orbit-caption{top:calc(50% + 118px)!important}}
 @media(prefers-reduced-motion:reduce){.ambient,.ambient *,.orbit-card,.module-core,.orbit-track,.logo,.boot-ring,.boot-word{animation:none!important}}
 
+
+/* NOVA DIGITAL HOME · isometric smart-home map */
+.house-page{max-width:1120px;margin:16px auto 34px;padding:0 2px}
+.house-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid #214f75;border-radius:15px;background:linear-gradient(110deg,#0b2944,#091a2d)}
+.house-toolbar>div{display:flex;flex-direction:column;gap:4px}.house-toolbar b{font-size:12px;letter-spacing:1.5px}.house-toolbar small{font-size:10px;color:#86a9c5}
+.house-connection{font-size:8px;letter-spacing:1px;color:#9bb7d1;display:flex;align-items:center;gap:7px}.house-connection i{width:7px;height:7px;border-radius:50%;background:#f0b65b;box-shadow:0 0 9px #f0b65b}
+.house-layout{grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:13px}
+.house-map-column{min-width:0}
+.floor-map{min-height:480px;padding:48px 22px 24px;gap:13px;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr .88fr;perspective:1100px;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#123c5d 0%,#091e33 62%,#061323 100%);border:1px solid #28628b;box-shadow:inset 0 0 45px #087cff14,0 18px 45px #0005}
+.floor-map:before{content:"";position:absolute;inset:48px 20px 18px;z-index:-1;opacity:.23;background-image:linear-gradient(#3d91c455 1px,transparent 1px),linear-gradient(90deg,#3d91c455 1px,transparent 1px);background-size:25px 25px;transform:rotateX(48deg) scale(1.08);transform-origin:center}
+.room{min-height:160px;padding:14px;border-radius:9px 9px 5px 5px;border:1px solid #4a9cc5;background:linear-gradient(145deg,#174a6aee,#0a2944f2 72%);box-shadow:0 9px 0 #06182a,0 13px 18px #0006,inset 0 1px #b7f3ff22;transform:rotateX(5deg) skewY(-2deg);overflow:visible}
+.room:after{content:"";position:absolute;left:8px;right:-8px;bottom:-9px;height:8px;background:linear-gradient(90deg,#0a2943,#164b6b);transform:skewX(-42deg);transform-origin:top;opacity:.95;border-bottom:1px solid #3a88b5}
+.room:before{content:"";position:absolute;top:-7px;left:8px;right:-8px;height:7px;background:#397fa6;transform:skewX(42deg);transform-origin:bottom;opacity:.75}
+.room b{display:block;font-size:10px;letter-spacing:1.7px;color:#d8f5ff}.room>small{display:block;margin-top:4px;font-size:7px;letter-spacing:1.2px;color:#77aaca}
+.room-number{position:absolute;right:12px;top:11px;font-size:9px;color:#6ba8ca;letter-spacing:1px}
+.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.hall{grid-column:1;grid-row:2}.utility{grid-column:2;grid-row:2}
+.device-pin{z-index:4;min-width:66px;min-height:54px;padding:7px 6px;border-radius:11px;background:linear-gradient(145deg,#0c3556,#061a2d);border:1px solid #46c9ed;color:#a4f4ff;font-size:20px;box-shadow:0 4px 0 #04111e,0 0 16px #087cff44;transform:translateZ(16px);animation:none}
+.device-pin small{font-size:7px;letter-spacing:.7px;white-space:nowrap;color:#e1faff}
+.device-pin:hover,.device-pin.active{border-color:#c0faff;background:#0b527a;box-shadow:0 0 22px #37ddeb88,0 4px 0 #04111e}
+.tv-pin{left:14px;bottom:15px}.phone-pin{left:14px;top:58px}.pc-pin{right:14px;bottom:15px}.washer-pin{right:14px;bottom:15px}.home-pin{left:50%;top:57%;transform:translate(-50%,-50%) translateZ(16px)}
+.map-topline{font-size:8px;letter-spacing:1.6px;color:#86c9e8}
+.map-compass{position:absolute;right:17px;top:13px;font-size:8px;color:#7db4d3}.map-compass span{display:block;font-size:18px;color:#54ddf5;text-align:center}
+.map-legend{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:10px 3px;color:#8baac3;font-size:9px}
+.map-legend span{display:flex;align-items:center;gap:6px}.legend-device,.legend-wait{width:7px;height:7px;border-radius:50%;background:#43d8f0;box-shadow:0 0 8px #43d8f0}.legend-wait{background:#f0b65b;box-shadow:0 0 8px #f0b65b}
+.device-panel{padding:14px;border-radius:18px;background:linear-gradient(155deg,#0b2138,#071526);border:1px solid #245477}
+.device-panel .panel-title{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.7px;color:#9bdfff}.device-panel .panel-title span{padding:4px 7px;border-radius:8px;background:#123b5c;color:#7eeaff}
+.device-row{grid-template-columns:30px 1fr;grid-template-rows:auto auto;gap:4px 8px;padding:11px 9px;background:#0b2943;border-color:#1d4b6d;border-radius:12px}
+.device-row>span{grid-row:1/3}.device-row b{font-size:10px}.device-row small{font-size:8px;line-height:1.4;color:#91b2ca}
+.device-row.active{border-color:#4ce6ff;background:#104366}
+.device-info{margin-top:auto;display:flex;flex-direction:column;gap:7px;min-height:100px;background:#071a2b;border:1px dashed #2b6487;color:#91c1dc;font-size:10px;line-height:1.5}
+.device-info b{font-size:9px;letter-spacing:1.2px;color:#78eaff}
+.smartthings-note{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:13px 15px;border:1px solid #214f75;border-radius:14px;background:#091d30}
+.smartthings-note>span{font-size:22px;color:#55dff5}.smartthings-note div{display:flex;flex-direction:column;gap:5px}.smartthings-note b{font-size:11px;color:#dff8ff}.smartthings-note small{font-size:10px;line-height:1.5;color:#87a9c4}
+@media(max-width:720px){.house-page{padding:0}.house-toolbar{align-items:flex-start;flex-direction:column}.house-layout{grid-template-columns:1fr}.floor-map{min-height:420px;padding:44px 14px 20px;gap:10px}.room{min-height:145px;padding:11px}.device-pin{min-width:58px;min-height:48px;font-size:18px}.device-pin small{font-size:6px}.device-panel{display:flex}.device-row{min-height:54px}.map-legend{font-size:8px}}
+@media(max-width:390px){.floor-map{min-height:390px;padding:42px 10px 18px;gap:8px}.room{min-height:132px;padding:9px}.room b{font-size:8px}.room>small{font-size:6px}.device-pin{min-width:52px;min-height:44px;padding:5px 3px}.tv-pin,.washer-pin,.pc-pin{bottom:11px}.phone-pin{top:49px}.home-pin{top:58%}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -420,28 +456,28 @@ body:after{animation:starDrift 48s linear infinite!important}
  <button class="module-core" data-open="assistant" type="button"><span class="core-rings"></span><span class="core-star">✳</span><b>ASİSTAN</b><small>NOVA</small></button>
  <div class="orbit-caption">KOMUTA MERKEZİ</div>
 </nav>
-<section class="module-page" id="housePage" aria-label="Ev haritası">
- <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>EVİM</h2></div><span class="live-dot">● TASARIM</span></div>
+<section class="module-page house-page" id="housePage" aria-label="NOVA dijital ev">
+ <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>DİJİTAL EV</h2></div><span class="live-dot">● 3D EV GÖRÜNÜMÜ</span></div>
+ <div class="house-toolbar"><div><b>EVİM</b><small>Odaları ve cihazları keşfet</small></div><span class="house-connection"><i></i> SMARTTHINGS BAĞLANTISI BEKLİYOR</span></div>
  <div class="house-layout">
-  <div class="floor-map">
-   <div class="map-topline"><span>EV PLANI</span><span>2D HOLOGRAM</span></div>
-   <div class="room living"><b>SALON</b><button class="device-pin tv-pin" data-device="Televizyon" type="button">▣<small>TV</small></button></div>
-   <div class="room bedroom"><b>ODAN</b><button class="device-pin phone-pin" data-device="Telefon" type="button">▯<small>TELEFON</small></button><button class="device-pin pc-pin" data-device="Bilgisayar" type="button">▣<small>PC</small></button></div>
-   
-   <div class="room utility"><b>MUTFAK</b><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button">▤<small>MAKİNE</small></button></div>
-   <button class="device-pin home-pin" data-device="Google Home" type="button">◉<small>HOME</small></button>
-   <div class="map-scan"></div>
-  </div>
-  <aside class="device-panel"><div class="panel-title">CİHAZ KATEGORİLERİ</div>
-   <button class="device-row" data-device="Bilgisayar"><span>▣</span><b>Bilgisayar</b><small>Konum: Odan</small></button>
-   <button class="device-row" data-device="Televizyon"><span>▣</span><b>Televizyon</b><small>Konum: Salon</small></button>
-   <button class="device-row" data-device="Çamaşır makinesi"><span>▤</span><b>Çamaşır makinesi</b><small>Konum: Mutfak</small></button>
-   <button class="device-row" data-device="Google Home"><span>◉</span><b>Google Home</b><small>Konum: Evin merkezi</small></button>
-   <button class="device-row" data-device="Telefon"><span>▯</span><b>Telefon</b><small>Konum: Odan</small></button>
-   <div class="device-info" id="deviceInfo">Haritadaki bir cihaza dokunarak ayrıntılarını görüntüle.</div>
+  <div class="house-map-column"><div class="floor-map" aria-label="Evin 3 boyutlu oda planı">
+   <div class="map-topline"><span>NOVA HOME · KAT PLANI</span><span>İZOMETRİK GÖRÜNÜM</span></div>
+   <div class="room living"><span class="room-number">01</span><b>SALON</b><small>OTURMA ALANI</small><button class="device-pin tv-pin" data-device="Televizyon" type="button" aria-label="Televizyonu seç">▣<small>PHILIPS TV</small></button></div>
+   <div class="room bedroom"><span class="room-number">02</span><b>ODAN</b><small>KİŞİSEL ALAN</small><button class="device-pin phone-pin" data-device="Telefon" type="button" aria-label="Telefonu seç">▯<small>TELEFON</small></button><button class="device-pin pc-pin" data-device="Bilgisayar" type="button" aria-label="Bilgisayarı seç">▣<small>PC</small></button></div>
+   <div class="room hall"><span class="room-number">03</span><b>GİRİŞ / HOL</b><small>MERKEZ</small><button class="device-pin home-pin" data-device="Google Home" type="button" aria-label="Google Home'u seç">◉<small>GOOGLE HOME</small></button></div>
+   <div class="room utility"><span class="room-number">04</span><b>MUTFAK</b><small>EV ALETLERİ</small><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button" aria-label="Çamaşır makinesini seç">▤<small>ÇAMAŞIR MAKİNESİ</small></button></div>
+   <div class="map-scan"></div><div class="map-compass">N <span>✦</span></div>
+  </div><div class="map-legend"><span><i class="legend-device"></i> Tanımlı cihaz</span><span><i class="legend-wait"></i> Bağlantı bekliyor</span><span>4 ODA · 5 CİHAZ</span></div></div>
+  <aside class="device-panel"><div class="panel-title">EV CİHAZLARI <span>05</span></div>
+   <button class="device-row" data-device="Televizyon" type="button"><span>▣</span><b>Philips televizyon</b><small>Salon · Android TV · Bağlantı bekliyor</small></button>
+   <button class="device-row" data-device="Çamaşır makinesi" type="button"><span>▤</span><b>Çamaşır makinesi</b><small>Mutfak · SmartThings bağlantısı bekleniyor</small></button>
+   <button class="device-row" data-device="Google Home" type="button"><span>◉</span><b>Google Home</b><small>Hol · Bağlantı bekliyor</small></button>
+   <button class="device-row" data-device="Telefon" type="button"><span>▯</span><b>Telefon</b><small>Odan · NOVA mobil bağlantısı</small></button>
+   <button class="device-row" data-device="Bilgisayar" type="button"><span>▣</span><b>Bilgisayar</b><small>Odan · Şimdilik devre dışı</small></button>
+   <div class="device-info" id="deviceInfo"><b>CİHAZ SEÇİLMEDİ</b><span>Haritadaki bir cihaza dokun. Gerçek cihaz durumu, SmartThings veya ilgili bağlantı kurulduğunda gösterilecek.</span></div>
   </aside>
  </div>
- <p class="module-note">Bu harita başlangıç yerleşimidir. Gerçek oda konumlarını senin belirlemen, canlı cihaz durumları içinse ilgili bağlantıların kurulması gerekir.</p>
+ <div class="smartthings-note"><span>✧</span><div><b>SmartThings bağlantısı</b><small>Bu dijital ev şu an görsel ve etkileşimli bir ev planıdır. Henüz SmartThings hesabına bağlı değil; cihazları kontrol ediyormuş gibi göstermiyoruz.</small></div></div>
 </section>
 <section class="module-page placeholder-page" id="pcPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / UZAKTAN ERİŞİM</span><h2>PC KONTROLÜ</h2></div></div><div class="feature-panel"><span class="feature-icon">▣</span><h3>Bilgisayar bağlantısı</h3><p>Uzaktan ekran görüntüsü ve kontrol modülü için PC ajanı ve güvenli eşleştirme kurulacak.</p><span class="coming-tag">KURULUM BEKLİYOR</span></div></section>
 <section class="module-page health-page" id="healthPage">
@@ -566,10 +602,18 @@ document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('cli
  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
  moduleCards.forEach(x=>x.classList.remove('selected'));
 }));
+const houseDeviceDetails={
+ 'Televizyon':{room:'Salon',detail:'Philips Android TV · SmartThings / TV bağlantısı henüz kurulmadı.'},
+ 'Çamaşır makinesi':{room:'Mutfak',detail:'SmartThings bağlantısı bekleniyor. Program ve çalışma durumu henüz okunmuyor.'},
+ 'Google Home':{room:'Giriş / Hol',detail:'Google Home bağlantısı ayrıca kurulmalı. Şu an komut gönderilmiyor.'},
+ 'Telefon':{room:'Odan',detail:'NOVA bu telefonda açık. Android izinleri ve sağlık bağlantısı ayrıca kurulacak.'},
+ 'Bilgisayar':{room:'Odan',detail:'Bilgisayar erişimi şimdilik ertelendi; uzaktan kontrol aktif değil.'}
+};
 document.querySelectorAll('[data-device]').forEach(el=>el.addEventListener('click',()=>{
- const name=el.dataset.device;
- $('deviceInfo').textContent=name+' seçildi. Haritadaki gerçek oda konumunu kurulum sırasında belirleyeceğiz; canlı kontrol için cihaz bağlantısı gerekir.';
- document.querySelectorAll('.device-row').forEach(row=>row.style.borderColor=row.dataset.device===name?'#37ddeb':'');
+ const name=el.dataset.device,info=houseDeviceDetails[name]||{room:'Ev',detail:'Cihaz bağlantısı bekleniyor.'};
+ document.querySelectorAll('#housePage [data-device]').forEach(item=>item.classList.toggle('active',item.dataset.device===name));
+ const box=$('deviceInfo');
+ if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=info.detail+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);}
 }));
 let recognition=null, listening=false, wakeArmed=false, processing=false;
 let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;const el=$('bootScreen');if(!el)return;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1900)}document.addEventListener('pointerdown',playBoot,{once:true,capture:true});
