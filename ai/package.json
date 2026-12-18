@@ -1,0 +1,12 @@
+{
+  "name": "webahmet-ai",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "WEBAHMET AI local assistant server",
+  "scripts": {
+    "start": "node server.js",
+    "start:lan": "set HOST=0.0.0.0&& node server.js"
+  },
+  "engines": { "node": ">=20" }
+}
