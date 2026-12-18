@@ -1,5 +1,5 @@
 @echo off
-title WEBAHMET AI
+title NOVA - Gemini Sesli Asistan
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
@@ -7,15 +7,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-where ollama >nul 2>nul
-if errorlevel 1 (
-  echo Ollama kurulu degil. https://ollama.com/download adresinden kur.
-  pause
-  exit /b 1
+if "%GEMINI_API_KEY%"=="" (
+  echo UYARI: GEMINI_API_KEY ortam degiskeni tanimli degil.
+  echo NOVA sunucusu acilacak ancak Gemini yanit veremeyecek.
+  echo Anahtari Windows kullanici ortam degiskenlerine ekleyip bu pencereyi yeniden ac.
+  echo.
 )
-echo WEBAHMET AI modeli kontrol ediliyor...
-ollama pull llama3.2:3b
-echo.
-echo Asistan baslatiliyor...
+echo NOVA sunucusu baslatiliyor...
 npm start
 pause
