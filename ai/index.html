@@ -368,6 +368,15 @@ body { text-rendering:optimizeSpeed; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
 }
+
+/* NOVA v24: streamlined rendering for smooth touch response */
+html{scroll-behavior:auto!important}
+body{background:linear-gradient(155deg,#071426 0%,#0a1d33 58%,#061326 100%)!important}
+body:before,body:after,.ambient,.ambient *,.boot-screen,.body-aura,.body-scan-line,.map-scan{display:none!important;animation:none!important;filter:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.tile,.module-card,.module-core,.device-pin,.body-card,.health-focus,.health-metric,.health-summary,.chat,.floor-map,.device-panel,.feature-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important}
+.human-outline{filter:none!important}
+@media(max-width:900px){.shell,.module-page,.health-page{contain:layout paint!important}.body-stage{contain:layout paint!important}.messages{overscroll-behavior:contain}}
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -418,7 +427,7 @@ body { text-rendering:optimizeSpeed; }
   <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c61"/><stop offset="1" stop-color="#071a31"/></linearGradient>
   <filter id="bodySoftGlow" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
  </defs>
- <g fill="#168dff" opacity=".16" filter="url(#bodySoftGlow)">
+ <g fill="#168dff" opacity=".12">
   <path d="M150 83 C119 83 94 91 78 111 L48 194 Q40 219 59 227 Q76 233 84 211 L108 151 L113 242 L119 315 L105 493 Q103 521 127 523 Q148 524 151 496 L160 365 L169 496 Q172 524 194 523 Q218 521 215 493 L201 315 L187 242 L192 151 L216 211 Q224 233 241 227 Q260 219 252 194 L222 111 C206 91 181 83 150 83Z"/>
  </g>
  <g fill="url(#bodyFill)" stroke="url(#bodyGlow)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
@@ -513,6 +522,9 @@ function openModule(name,card){
   const target=$(page);
   if(target)target.classList.add('visible');
   if(name==='health')speakHealthOverview();
+   else if(name==='finance')speakFinanceOverview();
+   else if(name==='house')speak('Evim bölümü açıldı. Şu anda ev cihazlarının canlı bağlantı durumu alınmıyor. Cihazları bağladığında erişilebilir durumları ve uyarıları burada sesli özetleyeceğim.');
+   else if(name==='pc')speak('Bilgisayar kontrolü açıldı. Bilgisayar ajanı henüz bağlı değil. Bu nedenle bilgisayarının açık veya kapalı olduğunu doğrulayamıyorum.');
  }else{
   document.body.classList.add('show-assistant');
  }
@@ -611,6 +623,14 @@ function setListening(on){listening=on;statusEl.textContent=on?'Dinliyorum':'Mik
 function start(){if(!SpeechRecognition){addMessage('Bu tarayıcı canlı ses tanımayı desteklemiyor. Android için Chrome, bilgisayar için Chrome veya Edge deneyebilirsin.');return}if(listening)return;recognition=new SpeechRecognition();recognition.lang='tr-TR';recognition.continuous=true;recognition.interimResults=false;recognition.onstart=()=>setListening(true);recognition.onresult=e=>{const result=e.results[e.results.length-1];if(!result.isFinal)return;const heard=result[0].transcript.trim();if(!wakeArmed){if(heard.toLocaleLowerCase('tr-TR').includes('nova')){wakeArmed=true;addMessage('Buradayım. Seni dinliyorum.');speak('Buradayım, söyle.');}return;}wakeArmed=false;respond(heard)};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setListening(false);addMessage('Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofon iznini açmalısın.')}};recognition.onend=()=>{if(listening&&!processing&&!speechSynthesis.speaking){try{recognition.start()}catch(e){}}};try{recognition.start()}catch(e){setListening(false);addMessage('Mikrofon başlatılamadı. Sayfayı yenileyip yeniden dene.')}} 
 function stop(){setListening(false);wakeArmed=false;if(recognition){recognition.onend=null;recognition.stop();recognition=null}if('speechSynthesis'in window)window.speechSynthesis.cancel()}
 $('pairBtn').addEventListener('click',()=>{const v=$('pair').value.trim();if(!v)return;sessionStorage.setItem('wa_token',v);$('pair').value='';addMessage('Eşleştirme kodu bu sekme için kaydedildi. Bağlantıyı test etmek için mesaj gönderebilirsin.');});$('listen').addEventListener('click',start);$('stop').addEventListener('click',stop);$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('text').value.trim();if(v){$('text').value='';respond(v)}});
+function speakFinanceOverview(){
+ const inc=financeRows.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+ const out=financeRows.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+ const month=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+x.amount,0);
+ const categories={};financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).forEach(x=>categories[x.category]=(categories[x.category]||0)+x.amount);
+ const top=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+ speak('Muhasebe özeti. Toplam gelir '+money(inc)+'. Toplam gider '+money(out)+'. Kalan bakiye '+money(inc-out)+'. Bu ayki harcama '+money(month)+'. '+(top?'Bu ay en çok harcama yaptığın kategori '+top[0]+', '+money(top[1])+'.':'Bu ay henüz gider kaydı yok.')+' Kayıtlar bu tarayıcıda saklanıyor.');
+}
 function speakHealthOverview(){
  if(!('speechSynthesis'in window))return;
  const metricRows=[...document.querySelectorAll('#healthPage .health-metric')];
