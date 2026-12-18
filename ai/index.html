@@ -444,6 +444,92 @@ body:after{animation:starDrift 48s linear infinite!important}
 @media(max-width:720px){.house-page{padding:0}.house-toolbar{align-items:flex-start;flex-direction:column}.house-layout{grid-template-columns:1fr}.floor-map{min-height:420px;padding:44px 14px 20px;gap:10px}.room{min-height:145px;padding:11px}.device-pin{min-width:58px;min-height:48px;font-size:18px}.device-pin small{font-size:6px}.device-panel{display:flex}.device-row{min-height:54px}.map-legend{font-size:8px}}
 @media(max-width:390px){.floor-map{min-height:390px;padding:42px 10px 18px;gap:8px}.room{min-height:132px;padding:9px}.room b{font-size:8px}.room>small{font-size:6px}.device-pin{min-width:52px;min-height:44px;padding:5px 3px}.tv-pin,.washer-pin,.pc-pin{bottom:11px}.phone-pin{top:49px}.home-pin{top:58%}}
 
+
+/* NOVA SmartThings-inspired spatial home map */
+.floor-map{
+ --map-scale:1;
+ min-height:490px;
+ padding:54px 24px 24px;
+ perspective:1100px;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 48%,#0c4770aa 0,transparent 66%),
+  linear-gradient(145deg,#0b2741f2,#061426f5);
+}
+.floor-map:before{
+ content:"";position:absolute;inset:48px 18px 20px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(#38bdf822 1px,transparent 1px),linear-gradient(90deg,#38bdf822 1px,transparent 1px);
+ background-size:28px 28px;transform:perspective(700px) rotateX(48deg) scale(1.12);
+ transform-origin:center 60%;opacity:.5;mask-image:radial-gradient(ellipse,#000 30%,transparent 78%);
+}
+.floor-map:after{
+ content:"";position:absolute;left:50%;top:51%;width:72%;height:65%;z-index:-1;
+ transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg);
+ border:1px solid #36d9ff44;background:linear-gradient(135deg,#0b477255,#07182b88);
+ box-shadow:0 22px 55px #0008,0 0 40px #087cff22;
+}
+.floor-map .room{
+ min-height:165px;overflow:hidden;border:1px solid #62c8ef99;border-radius:5px;
+ background:
+  linear-gradient(135deg,#1a5273aa,#0b2945ee),
+  repeating-linear-gradient(0deg,transparent 0 18px,#79cfff0a 19px 20px);
+ box-shadow:inset 0 0 0 5px #061b2b88,inset 0 0 35px #38bdf822,0 10px 20px #0006;
+ transform:perspective(700px) rotateX(5deg) skewY(-1deg) scale(var(--map-scale));
+ transform-origin:center center;transition:transform .25s,border-color .25s,filter .25s;
+}
+.floor-map .room:before{
+ content:"";position:absolute;inset:28px 12px 12px;pointer-events:none;opacity:.8;
+ background:
+  linear-gradient(90deg,#061a2dcc 0 22%,transparent 22% 100%) 0 0/100% 100%,
+  repeating-linear-gradient(90deg,transparent 0 28px,#b8ecff0b 29px 30px);
+ border:1px solid #9beaff16;
+}
+.floor-map .room:after{
+ content:"";position:absolute;right:18%;top:40%;width:34%;height:25%;
+ border:1px solid #9aeaff55;border-radius:7px;
+ background:linear-gradient(145deg,#4a91ad66,#0b2b48);
+ box-shadow:0 8px 0 #04152599,0 0 18px #168cff22;
+ pointer-events:none;
+}
+.floor-map .living:after{right:17%;top:42%;width:39%;height:24%;border-radius:10px 10px 5px 5px;background:linear-gradient(180deg,#4c91b1aa 0 28%,#173c5b 29%);box-shadow:0 9px 0 #061525,0 0 0 5px #102f48}
+.floor-map .bedroom:after{right:13%;top:42%;width:43%;height:29%;background:linear-gradient(145deg,#8ab5c355,#183d5b);box-shadow:inset 0 0 0 5px #b8eaff22,0 8px 0 #061525}
+.floor-map .hall:after{right:30%;top:40%;width:26%;height:22%;border-radius:50%;background:radial-gradient(circle,#4be4ff55 0 18%,#0a3554 20% 65%,#061a2c 68%);box-shadow:0 0 22px #37ddeb44}
+.floor-map .utility:after{right:17%;top:39%;width:27%;height:30%;border-radius:6px;background:linear-gradient(145deg,#a9e9f355,#163a55);box-shadow:inset 0 0 0 5px #b6f3ff22,0 8px 0 #061525}
+.floor-map .room b{position:relative;z-index:2;font-size:10px;text-shadow:0 0 12px #37ddeb66}
+.floor-map .room-number{position:absolute;right:12px;top:10px;color:#8beaff77;font-size:9px;letter-spacing:2px}
+.floor-map .room>small{position:relative;z-index:2;display:block;color:#9ccde5;font-size:7px;letter-spacing:1.5px;margin-top:5px}
+.floor-map .device-pin{z-index:4;min-width:64px;padding:8px 7px;border-radius:10px;background:linear-gradient(145deg,#0a3c60f2,#06182bf5);backdrop-filter:blur(8px);border-color:#53dfff99}
+.floor-map .device-pin.active{border-color:#a5f6ff;background:#12638a;box-shadow:0 0 0 3px #37ddeb22,0 0 30px #37ddeb99}
+.floor-map .device-pin small{font-size:7px;white-space:nowrap}
+.floor-map .home-pin{left:50%;top:54%}
+.map-controls{position:absolute;z-index:8;left:16px;right:16px;bottom:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.map-controls>span{font-size:8px;letter-spacing:1.7px;color:#6eb8dd;background:#06182dcc;border:1px solid #255579;border-radius:8px;padding:7px 9px}
+.map-controls>div{display:flex;gap:5px;pointer-events:auto}
+.map-controls button{width:32px;height:30px;border:1px solid #347ca5;border-radius:9px;background:#09243b;color:#9beeff;font-size:17px;cursor:pointer;box-shadow:0 0 14px #087cff22}
+.map-controls button:hover{background:#10517a;border-color:#65eaff}
+.map-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 4px;color:#83aac5;font-size:9px}
+.legend-device,.legend-wait{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#42dfff;box-shadow:0 0 9px #42dfff}
+.legend-wait{background:#f3ba58;box-shadow:0 0 9px #f3ba58}
+.device-row.active{border-color:#51e5ff;background:linear-gradient(110deg,#12496b,#0b2942);box-shadow:inset 3px 0 #37ddeb,0 0 18px #087cff22}
+.house-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 14px;padding:12px 14px;border:1px solid #24577a;border-radius:14px;background:#071b2dcc}
+.house-toolbar>div b{display:block;font-size:11px;letter-spacing:2px}.house-toolbar>div small{display:block;color:#8caec7;font-size:9px;margin-top:4px}
+.house-connection{font-size:8px;letter-spacing:1px;color:#e7bd70;text-align:right}
+.house-connection i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e7bd70;margin-right:6px;box-shadow:0 0 8px #e7bd70}
+.device-panel{background:linear-gradient(155deg,#0b2238f2,#071523f2);box-shadow:inset 0 0 35px #087cff0c}
+.device-info{background:#0b2a43;color:#c2e6f8}
+@media(max-width:620px){
+ .floor-map{min-height:430px;padding:52px 12px 48px;gap:7px}
+ .floor-map .room{min-height:145px;padding:10px}
+ .floor-map .device-pin{min-width:54px;padding:7px 4px;font-size:18px}
+ .floor-map .device-pin small{font-size:6px}
+ .map-controls{left:10px;right:10px;bottom:9px}
+ .map-controls>span{font-size:7px;padding:6px}
+ .map-controls button{width:29px;height:28px}
+ .house-toolbar{align-items:flex-start;flex-direction:column}
+ .house-connection{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.floor-map .room{transition:none}}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -462,6 +548,7 @@ body:after{animation:starDrift 48s linear infinite!important}
  <div class="house-layout">
   <div class="house-map-column"><div class="floor-map" aria-label="Evin 3 boyutlu oda planı">
    <div class="map-topline"><span>NOVA HOME · KAT PLANI</span><span>İZOMETRİK GÖRÜNÜM</span></div>
+   <div class="map-controls" aria-label="Harita kontrolleri"><span>CANLI EV PLANI</span><div><button type="button" id="mapZoomOut" aria-label="Uzaklaştır">−</button><button type="button" id="mapZoomReset" aria-label="Haritayı sıfırla">⌂</button><button type="button" id="mapZoomIn" aria-label="Yakınlaştır">+</button></div></div>
    <div class="room living"><span class="room-number">01</span><b>SALON</b><small>OTURMA ALANI</small><button class="device-pin tv-pin" data-device="Televizyon" type="button" aria-label="Televizyonu seç">▣<small>PHILIPS TV</small></button></div>
    <div class="room bedroom"><span class="room-number">02</span><b>ODAN</b><small>KİŞİSEL ALAN</small><button class="device-pin phone-pin" data-device="Telefon" type="button" aria-label="Telefonu seç">▯<small>TELEFON</small></button><button class="device-pin pc-pin" data-device="Bilgisayar" type="button" aria-label="Bilgisayarı seç">▣<small>PC</small></button></div>
    <div class="room hall"><span class="room-number">03</span><b>GİRİŞ / HOL</b><small>MERKEZ</small><button class="device-pin home-pin" data-device="Google Home" type="button" aria-label="Google Home'u seç">◉<small>GOOGLE HOME</small></button></div>
@@ -615,6 +702,17 @@ document.querySelectorAll('[data-device]').forEach(el=>el.addEventListener('clic
  const box=$('deviceInfo');
  if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=info.detail+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);}
 }));
+
+/* Interactive map zoom and synchronized device selection */
+(()=>{
+ let scale=1;
+ const map=$('housePage')?.querySelector('.floor-map');
+ const apply=()=>{if(map)map.style.setProperty('--map-scale',String(scale));};
+ $('mapZoomIn')?.addEventListener('click',()=>{scale=Math.min(1.16,+(scale+.04).toFixed(2));apply()});
+ $('mapZoomOut')?.addEventListener('click',()=>{scale=Math.max(.88,+(scale-.04).toFixed(2));apply()});
+ $('mapZoomReset')?.addEventListener('click',()=>{scale=1;apply()});
+})();
+
 let recognition=null, listening=false, wakeArmed=false, processing=false;
 let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;const el=$('bootScreen');if(!el)return;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1900)}document.addEventListener('pointerdown',playBoot,{once:true,capture:true});
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
