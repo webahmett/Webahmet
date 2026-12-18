@@ -512,6 +512,7 @@ function openModule(name,card){
   document.body.classList.add('show-'+name);
   const target=$(page);
   if(target)target.classList.add('visible');
+  if(name==='health')window.setTimeout(speakHealthOverview,650);
  }else{
   document.body.classList.add('show-assistant');
  }
@@ -610,6 +611,35 @@ function setListening(on){listening=on;statusEl.textContent=on?'Dinliyorum':'Mik
 function start(){if(!SpeechRecognition){addMessage('Bu tarayıcı canlı ses tanımayı desteklemiyor. Android için Chrome, bilgisayar için Chrome veya Edge deneyebilirsin.');return}if(listening)return;recognition=new SpeechRecognition();recognition.lang='tr-TR';recognition.continuous=true;recognition.interimResults=false;recognition.onstart=()=>setListening(true);recognition.onresult=e=>{const result=e.results[e.results.length-1];if(!result.isFinal)return;const heard=result[0].transcript.trim();if(!wakeArmed){if(heard.toLocaleLowerCase('tr-TR').includes('nova')){wakeArmed=true;addMessage('Buradayım. Seni dinliyorum.');speak('Buradayım, söyle.');}return;}wakeArmed=false;respond(heard)};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setListening(false);addMessage('Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofon iznini açmalısın.')}};recognition.onend=()=>{if(listening&&!processing&&!speechSynthesis.speaking){try{recognition.start()}catch(e){}}};try{recognition.start()}catch(e){setListening(false);addMessage('Mikrofon başlatılamadı. Sayfayı yenileyip yeniden dene.')}} 
 function stop(){setListening(false);wakeArmed=false;if(recognition){recognition.onend=null;recognition.stop();recognition=null}if('speechSynthesis'in window)window.speechSynthesis.cancel()}
 $('pairBtn').addEventListener('click',()=>{const v=$('pair').value.trim();if(!v)return;sessionStorage.setItem('wa_token',v);$('pair').value='';addMessage('Eşleştirme kodu bu sekme için kaydedildi. Bağlantıyı test etmek için mesaj gönderebilirsin.');});$('listen').addEventListener('click',start);$('stop').addEventListener('click',stop);$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('text').value.trim();if(v){$('text').value='';respond(v)}});
+function speakHealthOverview(){
+ if(!('speechSynthesis'in window))return;
+ const metricRows=[...document.querySelectorAll('#healthPage .health-metric')];
+ const summaryRows=[...document.querySelectorAll('#healthPage .health-summary')];
+ const readRow=row=>{
+  const label=row.querySelector('b')?.textContent?.trim()||'Ölçüm';
+  const value=row.querySelector('strong')?.textContent?.replace(/\\s+/g,' ').trim()||'--';
+  return {label,value};
+ };
+ const readings=[...metricRows,...summaryRows].map(readRow);
+ const available=readings.filter(x=>x.value&&!/^[-–—]+(?:\\s|$)/.test(x.value)&&!x.value.includes('bekliyor'));
+ if(!available.length){
+  speak('NOVA sağlık özeti. Şu anda sağlık cihazından canlı veri gelmiyor. Nabız, kalp ritmi, kandaki oksijen, vücut sıcaklığı, kan şekeri, uyku ve aktivite ölçümleri henüz bağlı değil. Bu nedenle sağlık durumun hakkında değerlendirme yapamam. Uyumlu cihaz bağlantısı kurulduğunda gerçek ölçümleri sesli olarak özetleyeceğim.');
+  return;
+ }
+ const alerts=[];
+ const pulse=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('nabız'));
+ const oxygen=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('oksijen'));
+ const temp=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('sıcaklık'));
+ const numberOf=x=>{const m=x?.value.match(/-?\\d+(?:[.,]\\d+)?/);return m?Number(m[0].replace(',','.')):null};
+ const bpm=numberOf(pulse),spo=numberOf(oxygen),celsius=numberOf(temp);
+ if(bpm!==null&&bpm>=120)alerts.push('Nabız ölçümün dakikada '+bpm+'. Bu değer dinlenme hâlindeyken yüksek olabilir. Birkaç dakika sakin şekilde dinlenip tekrar ölç. Yüksek kalırsa bir yetişkine haber verip sağlık uzmanından destek al.');
+ if(spo!==null&&spo<92)alerts.push('Kandaki oksijen ölçümün yüzde '+spo+'. Bu düşük bir değer olabilir. Ölçümü doğru şekilde tekrar kontrol et ve hemen bir yetişkine haber vererek tıbbi yardım al.');
+ if(celsius!==null&&celsius>=38)alerts.push('Vücut sıcaklığı ölçümün '+celsius+' derece. Bu ateşle uyumlu olabilir. Bir yetişkine haber ver ve sağlık uzmanından öneri al.');
+ const lines=readings.map(x=>x.label+': '+x.value+'.');
+ const intro=alerts.length?'Öncelikli uyarılar var. ':'Öncelikli uyarı eşiğine giren bir değer algılamadım. ';
+ const caution=' Bu otomatik bilgilendirme tanı değildir; ölçüm hatalı olabilir ve tek başına sağlık durumunu belirlemez.';
+ speak('NOVA sağlık özeti. '+intro+alerts.join(' ')+(alerts.length?' ':'')+'Mevcut ölçümler: '+lines.join(' ')+caution);
+}
 const healthDetails={
  pulse:{title:'Nabız · Bilek',text:'Kalp atış hızın, uyumlu saat veya bileklik sensöründen alınır. NOVA cihaz bağlantısı kurulunca ölçüm geçmişini gösterebilir.'},
  heart:{title:'Kalp ritmi · Göğüs',text:'Kalp ritmi ve varsa EKG kayıtları yalnızca bu özelliği destekleyen uyumlu cihazlardan alınır. Bu ekran EKG ölçümü yapmaz.'},
