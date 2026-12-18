@@ -238,6 +238,37 @@ body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scal
 @media(max-width:720px){.body-stage{height:460px;min-height:440px;max-height:none}.human-outline{height:94%;max-width:78%}.body-aura{height:390px;width:185px}.point-head{left:calc(50% + 16px)}.point-chest{left:calc(50% + 37px)}.point-arm{left:calc(50% - 119px)}.point-wrist{left:calc(50% + 66px)}.point-finger{left:calc(50% - 113px)}}
 @media(max-width:390px){.body-stage{height:430px;min-height:420px}.human-outline{height:92%;max-width:80%}.health-point{font-size:8px;padding:5px 7px}.point-arm{left:calc(50% - 112px)}.point-finger{left:calc(50% - 107px)}}
 
+
+/* NOVA FAST MODE: prioritize first paint and touch response on phones */
+@media (max-width: 900px) {
+  html { scroll-behavior:auto!important; }
+  body {
+    background:linear-gradient(160deg,#071426 0%,#081a30 55%,#061326 100%)!important;
+    isolation:auto!important;
+  }
+  body:before,body:after,.ambient {display:none!important;content:none!important}
+  .shell,.health-page,.module-page {filter:none!important;backdrop-filter:none!important}
+  .tile,.module-card,.module-core,.body-card,.health-focus,.health-metric,.health-summary,.chat {
+    backdrop-filter:none!important;filter:none!important;
+    animation:none!important;transition:none!important;
+    box-shadow:0 3px 14px #0003!important;
+  }
+  .tile:after,.module-card:before,.module-card:after,.body-aura,.body-scan-line,
+  .health-point i,.module-core:before,.module-core:after,.core-rings,
+  .orbit-hub:before,.orbit-hub:after,.orbit-track {animation:none!important;filter:none!important}
+  .orbit-card {animation:none!important}
+  .human-outline {filter:none!important}
+  .health-focus:after {display:none!important}
+  .module-card:hover,.tile:hover,.health-point:hover {transform:none!important}
+}
+@media (max-width: 520px) {
+  .shell {padding:12px 12px 20px!important}
+  .module-hub.orbit-hub {margin-top:10px!important}
+  .body-stage {background:#081a2c!important}
+  .body-card,.health-focus,.health-metric,.health-summary {box-shadow:none!important}
+  .boot-screen {transition:none!important}
+}
+
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
