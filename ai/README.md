@@ -1,24 +1,30 @@
-# WEBAHMET AI
+# NOVA — ücretsiz kişisel asistan
 
-PC ve mobil tarayıcılar için ilk PWA arayüzü.
+Bu sürümde ücretli API, abonelik veya kredi kartı gerektiren bir servis kullanılmaz.
 
-## Şu an çalışanlar
-- Türkçe arayüz ve mobil uyumlu PWA kabuğu
-- Kullanıcı mikrofon izni verdiğinde tarayıcı Speech Recognition ile "WebAhmet" uyandırma kelimesi algılama
-- Temel yerel yanıtlar (selam, saat, tarih, yardım)
-- Sesli yanıt (Speech Synthesis)
-- PWA servis çalışanı ile temel çevrimdışı arayüz önbelleği
+## Ücretsiz özellikler
+- Mobil ve masaüstüne uyumlu arayüz ve PWA
+- Kullanıcı başlattığında Türkçe ses tanıma (tarayıcı desteğine bağlı)
+- Cihazda bulunan Türkçe metin-okuma sesleri; uygun sesler arayüzden seçilebilir
+- Yerel yapay zekâ bağlantısı: Ollama üzerinden, model bilgisayarda çalışır
+- Mesaj taslağı oluşturma; otomatik gönderim yapmaz
 
-## Önemli sınırlar
-Bu ilk sürüm gerçek bir genel amaçlı LLM asistanı değildir. Gelişmiş akıl yürütme, bilgisayarda/telefonda işlem yapma ve cihazlar arası görev senkronizasyonu henüz bağlı değildir. Bunlar için API anahtarlarını tarayıcıya koymayan, kimlik doğrulamalı güvenli bir sunucu gerekir.
+## İlk kurulum
+1. Bilgisayara Node.js 20 veya üzeri ve Ollama kur.
+2. Ollama üzerinden ücretsiz bir model indir. Örnek: `ollama run llama3.2:3b` (model boyutu bilgisayarın belleğine göre seçilmelidir).
+3. `ai` klasöründe `npm start` komutunu çalıştır.
+4. Terminalde gösterilen yerel adresi aç. İlk açılışta modelin indirilmesi internet ve disk alanı gerektirir; model indikten sonra yerel kullanım mümkündür.
 
-Tarayıcı mikrofon erişimi kullanıcı izni ve görünür/aktif sayfa gerektirir. Mobil tarayıcılar arka planda dinlemeyi durdurabilir. Gerçek sürekli uyandırma için Windows masaüstü yardımcı uygulaması ve Android'de kullanıcı tarafından başlatılan, görünür bildirimli foreground service gerekir. iOS arka plan mikrofon erişimi daha kısıtlıdır.
+## Dürüst sınırlar
+- GitHub Pages tek başına yapay zekâ modeli çalıştırmaz. Sohbet için bilgisayarda Ollama ve NOVA sunucusu açık olmalıdır.
+- Bu web sürümünde sürekli arka plan uyandırma garantisi yoktur. Mikrofon yalnızca kullanıcı başlatınca açılır; tarayıcı ve işletim sistemi dinlemeyi durdurabilir.
+- Tarayıcıdaki sesler cihazdan cihaza değişir; özel Jarvis sesi garantisi yoktur.
+- Web araması mevcut sunucu sürümünde ek bir arama API anahtarı gerektirdiğinden sıfır maliyetli temel sürümün parçası değildir.
+- ChatGPT ve Gemini API seçenekleri arayüzden kaldırılmıştır; böylece yanlışlıkla ücretli API çağrısı yapılmaz.
+- NOVA henüz TV, çamaşır makinesi veya bilgisayar üzerinde serbestçe işlem yapmaz. Cihaz entegrasyonları ayrıca, güvenli izinlerle eklenmelidir.
 
-## Güvenlik
-- Mikrofon varsayılan olarak kapalıdır; kullanıcı başlatır ve istediğinde durdurur.
-- Gizli dinleme yoktur.
-- Cihaz kontrolü, dosya silme, gönderim veya satın alma gibi sonuç doğuran işlemler için ayrıca onay ve izin sistemi kurulmalıdır.
-- Üretim sürümünde API anahtarları yalnızca sunucu tarafında saklanmalıdır.
-
-## Yayın
-GitHub Pages etkinleştirildiğinde `/ai/` yolu üzerinden açılabilir. PWA kurulumu için HTTPS gerekir.
+## Gizlilik ve güvenlik
+- Mikrofon varsayılan olarak kapalıdır.
+- Gizli dinleme yoktur; kullanıcı istediği an durdurabilir.
+- API anahtarı gerekmez.
+- Dosya silme, mesaj gönderme veya satın alma gibi sonuç doğuran işlemler açık onay olmadan yapılmamalıdır.
