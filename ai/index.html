@@ -418,13 +418,13 @@ body:after{animation:starDrift 48s linear infinite!important}
 .house-map-column{min-width:0}
 .floor-map{min-height:480px;padding:48px 22px 24px;gap:13px;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr .88fr;perspective:1100px;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#123c5d 0%,#091e33 62%,#061323 100%);border:1px solid #28628b;box-shadow:inset 0 0 45px #087cff14,0 18px 45px #0005}
 .floor-map:before{content:"";position:absolute;inset:48px 20px 18px;z-index:-1;opacity:.23;background-image:linear-gradient(#3d91c455 1px,transparent 1px),linear-gradient(90deg,#3d91c455 1px,transparent 1px);background-size:25px 25px;transform:rotateX(48deg) scale(1.08);transform-origin:center}
-.room{min-height:160px;padding:14px;border-radius:9px 9px 5px 5px;border:1px solid #4a9cc5;background:linear-gradient(145deg,#174a6aee,#0a2944f2 72%);box-shadow:0 9px 0 #06182a,0 13px 18px #0006,inset 0 1px #b7f3ff22;transform:rotateX(5deg) skewY(-2deg);overflow:visible}
+.room{position:relative;min-height:160px;padding:14px;border-radius:9px 9px 5px 5px;border:1px solid #4a9cc5;background:linear-gradient(145deg,#174a6aee,#0a2944f2 72%);box-shadow:0 9px 0 #06182a,0 13px 18px #0006,inset 0 1px #b7f3ff22;transform:rotateX(5deg) skewY(-2deg);overflow:visible}
 .room:after{content:"";position:absolute;left:8px;right:-8px;bottom:-9px;height:8px;background:linear-gradient(90deg,#0a2943,#164b6b);transform:skewX(-42deg);transform-origin:top;opacity:.95;border-bottom:1px solid #3a88b5}
 .room:before{content:"";position:absolute;top:-7px;left:8px;right:-8px;height:7px;background:#397fa6;transform:skewX(42deg);transform-origin:bottom;opacity:.75}
 .room b{display:block;font-size:10px;letter-spacing:1.7px;color:#d8f5ff}.room>small{display:block;margin-top:4px;font-size:7px;letter-spacing:1.2px;color:#77aaca}
 .room-number{position:absolute;right:12px;top:11px;font-size:9px;color:#6ba8ca;letter-spacing:1px}
 .living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.hall{grid-column:1;grid-row:2}.utility{grid-column:2;grid-row:2}
-.device-pin{z-index:4;min-width:66px;min-height:54px;padding:7px 6px;border-radius:11px;background:linear-gradient(145deg,#0c3556,#061a2d);border:1px solid #46c9ed;color:#a4f4ff;font-size:20px;box-shadow:0 4px 0 #04111e,0 0 16px #087cff44;transform:translateZ(16px);animation:none}
+.device-pin{z-index:4;touch-action:none;user-select:none;-webkit-user-select:none;min-width:66px;min-height:54px;padding:7px 6px;border-radius:11px;background:linear-gradient(145deg,#0c3556,#061a2d);border:1px solid #46c9ed;color:#a4f4ff;font-size:20px;box-shadow:0 4px 0 #04111e,0 0 16px #087cff44;transform:translateZ(16px);animation:none}
 .device-pin small{font-size:7px;letter-spacing:.7px;white-space:nowrap;color:#e1faff}
 .device-pin:hover,.device-pin.active{border-color:#c0faff;background:#0b527a;box-shadow:0 0 22px #37ddeb88,0 4px 0 #04111e}
 .tv-pin{left:14px;bottom:15px}.phone-pin{left:14px;top:58px}.pc-pin{right:14px;bottom:15px}.washer-pin{right:14px;bottom:15px}.home-pin{left:50%;top:57%;transform:translate(-50%,-50%) translateZ(16px)}
@@ -747,30 +747,40 @@ $('housePage')?.addEventListener('click',e=>{
  const box=$('deviceInfo');if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=(info.detail||extra?.detail||'Cihaz bağlantısı bekleniyor.')+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);}
 });
 let activeDrag=null;
-$('housePage')?.addEventListener('pointerdown',e=>{
- const pin=e.target.closest('.device-pin');if(!pin||e.button!==0)return;
- activeDrag={pin,id:e.pointerId,moved:false,startX:e.clientX,startY:e.clientY};pin.setPointerCapture(e.pointerId);
+const houseRoot=$('housePage');
+houseRoot?.addEventListener('pointerdown',e=>{
+ const pin=e.target.closest('.device-pin');if(!pin||!houseRoot.contains(pin))return;
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();
+ activeDrag={pin,id:e.pointerId,moved:false,startX:e.clientX,startY:e.clientY,originRoom:pin.closest('.room')};
+ try{pin.setPointerCapture(e.pointerId)}catch{}
 });
-$('housePage')?.addEventListener('pointermove',e=>{
+houseRoot?.addEventListener('pointermove',e=>{
  if(!activeDrag||activeDrag.id!==e.pointerId)return;
  const dx=e.clientX-activeDrag.startX,dy=e.clientY-activeDrag.startY;
- if(Math.abs(dx)+Math.abs(dy)>5)activeDrag.moved=true;
+ if(Math.hypot(dx,dy)>7)activeDrag.moved=true;
  if(!activeDrag.moved)return;
- activeDrag.pin.classList.add('dragging');
- Object.assign(activeDrag.pin.style,{position:'fixed',left:e.clientX+'px',top:e.clientY+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
+ e.preventDefault();
+ const pin=activeDrag.pin,under=document.elementFromPoint(e.clientX,e.clientY);
+ const room=under?.closest('.room')||activeDrag.originRoom;
+ if(room&&room!==pin.parentElement)room.append(pin);
+ const r=pin.parentElement.getBoundingClientRect();
+ const x=Math.max(34,Math.min(r.width-34,e.clientX-r.left));
+ const y=Math.max(34,Math.min(r.height-34,e.clientY-r.top));
+ pin.style.position='absolute';pin.style.left=x+'px';pin.style.top=y+'px';
+ pin.style.right='auto';pin.style.bottom='auto';pin.style.transform='translate(-50%,-50%)';
+ pin.classList.add('dragging');
 });
-$('housePage')?.addEventListener('pointerup',e=>{
+function finishHouseDrag(e){
  if(!activeDrag||activeDrag.id!==e.pointerId)return;
  const {pin,moved}=activeDrag;activeDrag=null;
- if(moved){
-  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.room');
-  if(target)target.append(pin);
-  const r=pin.parentElement.getBoundingClientRect(),x=Math.max(28,Math.min(r.width-28,e.clientX-r.left)),y=Math.max(28,Math.min(r.height-28,e.clientY-r.top));
-  Object.assign(pin.style,{position:'absolute',left:x+'px',top:y+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
-  pin.classList.remove('dragging');pin.dataset.dragged='1';saveHouseLayout();
- }else{pin.classList.remove('dragging');pin.style.position='';}
-});
-$('housePage')?.addEventListener('pointercancel',()=>{activeDrag=null});
+ pin.classList.remove('dragging');
+ if(moved){pin.dataset.dragged='1';saveHouseLayout()}
+ else{pin.style.position='';pin.style.left='';pin.style.top='';pin.style.right='';pin.style.bottom='';pin.style.transform=''}
+}
+houseRoot?.addEventListener('pointerup',finishHouseDrag);
+houseRoot?.addEventListener('pointercancel',e=>{if(activeDrag?.id===e.pointerId){activeDrag.pin.classList.remove('dragging');activeDrag=null}});
+
 
 
 /* Interactive map zoom and synchronized device selection */
