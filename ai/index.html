@@ -969,4 +969,13 @@ if(new URLSearchParams(location.search).get('screen')==='health'){
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 window.addEventListener('load',()=>{setTimeout(playBoot,250)});
-</script></body></html>
+</script><style id="nova-body-spin-fix">
+/* FINAL OVERRIDE: keep the anatomy visible and make its full spin perceptible */
+#healthPage .body-stage{perspective:900px!important;overflow:hidden!important}
+#healthPage .body-stage svg.human-outline{display:block!important;visibility:visible!important;opacity:1!important;height:min(94%,460px)!important;width:auto!important;max-width:76%!important;position:relative!important;z-index:3!important;transform-origin:50% 50%!important;animation:novaBodySpinVisible 5s linear infinite!important;filter:drop-shadow(0 0 16px #168dffcc) drop-shadow(0 0 36px #37ddeb66)!important}
+#healthPage .body-stage:before,#healthPage .body-stage:after{z-index:1!important;animation:novaBodyOrbitA 8s linear infinite!important;opacity:.9!important}
+#healthPage .body-stage .body-aura{z-index:0!important}
+@keyframes novaBodySpinVisible{0%{transform:rotateY(0deg) scaleX(1)}24%{transform:rotateY(86deg) scaleX(.55)}50%{transform:rotateY(180deg) scaleX(-1)}74%{transform:rotateY(266deg) scaleX(-.55)}100%{transform:rotateY(360deg) scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#healthPage .body-stage svg.human-outline{animation:novaBodySpinVisible 5s linear infinite!important}}
+</style>
+</body></html>
