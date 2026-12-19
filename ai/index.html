@@ -533,7 +533,7 @@ body:after{animation:starDrift 48s linear infinite!important}
 
 /* NOVA movable smart-home devices and quick add */
 .house-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 13px;padding:10px 12px;border:1px solid #24577a;border-radius:14px;background:#071b2dcc}
-.house-add-label{font-size:10px;color:#9bcde8;letter-spacing:1px}.house-actions select{flex:1;min-width:150px;max-width:250px;padding:10px;border:1px solid #285b7d;border-radius:10px;background:#081d31;color:#eaf8ff;font-size:11px}.house-actions button{border:1px solid #248ac0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#087cff,#0a9bc5);color:white;font-size:11px;font-weight:750;cursor:pointer}.device-pin{touch-action:none;user-select:none}.device-pin.added-pin{font-size:19px}.device-pin.added-pin>span{line-height:1}.device-pin[style*="translate(-50%"]{z-index:7}.room{touch-action:pan-y}
+.house-add-label{font-size:10px;color:#9bcde8;letter-spacing:1px}.house-actions select{flex:1;min-width:150px;max-width:250px;padding:10px;border:1px solid #285b7d;border-radius:10px;background:#081d31;color:#eaf8ff;font-size:11px}.house-actions button{border:1px solid #248ac0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#087cff,#0a9bc5);color:white;font-size:11px;font-weight:750;cursor:pointer}.device-pin{touch-action:none;user-select:none}.device-pin.dragging{pointer-events:none;z-index:30}.device-pin.added-pin{font-size:19px}.device-pin.added-pin>span{line-height:1}.device-pin[style*="translate(-50%"]{z-index:7}.room{touch-action:pan-y}
 @media(max-width:620px){.house-actions{gap:7px}.house-actions select{max-width:none;flex:1 1 52%}.house-actions button{flex:1 1 100%}.device-pin{touch-action:none}}
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
@@ -749,16 +749,15 @@ $('housePage')?.addEventListener('click',e=>{
 let activeDrag=null;
 $('housePage')?.addEventListener('pointerdown',e=>{
  const pin=e.target.closest('.device-pin');if(!pin||e.button!==0)return;
- activeDrag={pin,id:e.pointerId,moved:false};pin.setPointerCapture(e.pointerId);
+ activeDrag={pin,id:e.pointerId,moved:false,startX:e.clientX,startY:e.clientY};pin.setPointerCapture(e.pointerId);
 });
 $('housePage')?.addEventListener('pointermove',e=>{
  if(!activeDrag||activeDrag.id!==e.pointerId)return;
- const r=activeDrag.pin.parentElement.getBoundingClientRect();
- const dx=e.clientX-(activeDrag.startX??e.clientX),dy=e.clientY-(activeDrag.startY??e.clientY);
+ const dx=e.clientX-activeDrag.startX,dy=e.clientY-activeDrag.startY;
  if(Math.abs(dx)+Math.abs(dy)>5)activeDrag.moved=true;
  if(!activeDrag.moved)return;
- const x=Math.max(28,Math.min(r.width-28,e.clientX-r.left)),y=Math.max(28,Math.min(r.height-28,e.clientY-r.top));
- Object.assign(activeDrag.pin.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
+ activeDrag.pin.classList.add('dragging');
+ Object.assign(activeDrag.pin.style,{position:'fixed',left:e.clientX+'px',top:e.clientY+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
 });
 $('housePage')?.addEventListener('pointerup',e=>{
  if(!activeDrag||activeDrag.id!==e.pointerId)return;
@@ -767,9 +766,9 @@ $('housePage')?.addEventListener('pointerup',e=>{
   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.room');
   if(target)target.append(pin);
   const r=pin.parentElement.getBoundingClientRect(),x=Math.max(28,Math.min(r.width-28,e.clientX-r.left)),y=Math.max(28,Math.min(r.height-28,e.clientY-r.top));
-  Object.assign(pin.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
-  pin.dataset.dragged='1';saveHouseLayout();
- }
+  Object.assign(pin.style,{position:'absolute',left:x+'px',top:y+'px',right:'auto',bottom:'auto',transform:'translate(-50%,-50%)'});
+  pin.classList.remove('dragging');pin.dataset.dragged='1';saveHouseLayout();
+ }else{pin.classList.remove('dragging');pin.style.position='';}
 });
 $('housePage')?.addEventListener('pointercancel',()=>{activeDrag=null});
 
