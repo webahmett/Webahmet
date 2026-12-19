@@ -597,29 +597,53 @@ body:after{animation:starDrift 48s linear infinite!important}
    <div class="body-card-head"><b>İNSAN VÜCUDU</b><span>Ölçüm bölgesini seç</span></div>
    <div class="body-stage">
     <div class="body-aura"></div>
-    <svg class="human-outline" viewBox="0 0 300 570" role="img" aria-label="Önden, simetrik insan vücudu anatomik şeması">
+    <svg class="human-outline nova-armor" viewBox="0 0 300 570" role="img" aria-label="Mavi ışıklı, fütüristik zırhlı hologram insan modeli">
  <defs>
-  <linearGradient id="bodyGlow" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#b5f5ff"/><stop offset=".48" stop-color="#329cff"/><stop offset="1" stop-color="#1760b5"/></linearGradient>
-  <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123c61"/><stop offset="1" stop-color="#071a31"/></linearGradient>
-  <filter id="bodySoftGlow" x="-40%" y="-30%" width="180%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  <linearGradient id="armorShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fbff"/><stop offset=".2" stop-color="#438bb7"/><stop offset=".52" stop-color="#102c49"/><stop offset=".78" stop-color="#287bb0"/><stop offset="1" stop-color="#b8f8ff"/></linearGradient>
+  <linearGradient id="armorDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c5278"/><stop offset="1" stop-color="#061326"/></linearGradient>
+  <linearGradient id="armorGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#20a9ff"/><stop offset=".5" stop-color="#d9ffff"/><stop offset="1" stop-color="#20a9ff"/></linearGradient>
+  <radialGradient id="arcCore"><stop stop-color="#fff"/><stop offset=".22" stop-color="#baffff"/><stop offset=".55" stop-color="#39dfff"/><stop offset="1" stop-color="#0875ff" stop-opacity=".15"/></radialGradient>
+  <filter id="armorGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
  </defs>
- <g fill="#168dff" opacity=".12">
-  <path d="M150 83 C119 83 94 91 78 111 L48 194 Q40 219 59 227 Q76 233 84 211 L108 151 L113 242 L119 315 L105 493 Q103 521 127 523 Q148 524 151 496 L160 365 L169 496 Q172 524 194 523 Q218 521 215 493 L201 315 L187 242 L192 151 L216 211 Q224 233 241 227 Q260 219 252 194 L222 111 C206 91 181 83 150 83Z"/>
- </g>
- <g fill="url(#bodyFill)" stroke="url(#bodyGlow)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-  <circle cx="150" cy="48" r="29"/>
-  <path d="M137 77 L137 94 L163 94 L163 77" />
-  <path d="M137 91 C119 91 101 97 85 109 L61 178 Q53 200 59 218 Q64 231 77 229 Q88 227 93 210 L112 157 L116 239 L111 302 Q109 316 119 326 L111 490 Q108 520 129 522 Q149 524 152 497 L160 365 L168 497 Q171 524 191 522 Q212 520 209 490 L201 326 Q211 316 189 239 L188 157 L207 210 Q212 227 223 229 Q236 231 241 218 Q247 200 239 178 L215 109 C199 97 181 91 163 91Z"/>
- </g>
- <g fill="none" stroke="#67cfff" stroke-width="1.5" stroke-linecap="round" opacity=".42">
-  <path d="M112 111 Q150 132 188 111"/>
-  <path d="M116 239 Q150 253 184 239"/>
-  <path d="M119 326 Q150 338 181 326"/>
-  <path d="M150 132 L150 319" stroke-dasharray="4 8" opacity=".5"/>
-  <path d="M120 355 L113 475 M180 355 L187 475" opacity=".28"/>
- </g>
- <path d="M150 150 C137 136 121 149 132 165 L150 181 L168 165 C179 149 163 136 150 150Z" fill="#48e6ff" stroke="#a6f7ff" stroke-width="1.4"/>
- <path d="M150 185 C143 198 143 210 150 221 C157 210 157 198 150 185Z" fill="#279dff" opacity=".6"/>
+ <g opacity=".25" fill="#18aaff" filter="url(#armorGlow)"><path d="M150 18 190 85 252 120 270 220 225 290 213 520 150 555 87 520 75 290 30 220 48 120 110 85Z"/></g>
+ <!-- helmet -->
+ <path d="M112 27 Q150 4 188 27 L199 55 188 88 169 105 131 105 112 88 101 55Z" fill="url(#armorShell)" stroke="#a9f7ff" stroke-width="2.5"/>
+ <path d="M108 52 Q150 35 192 52 L185 70 163 79 137 79 115 70Z" fill="#06182d" stroke="#4cdfff" stroke-width="2"/>
+ <path d="M116 57 142 54 137 65 117 66ZM184 57 158 54 163 65 183 66Z" fill="url(#armorGlass)" />
+ <path d="M135 83 150 91 165 83 160 101 150 106 140 101Z" fill="#123958" stroke="#4adfff"/>
+ <path d="M125 91 115 110 150 119 185 110 175 91 164 103 150 108 136 103Z" fill="url(#armorDark)" stroke="#56dfff"/>
+ <!-- neck and torso -->
+ <path d="M132 104 132 120 168 120 168 104" fill="#0a2037" stroke="#5feaff" stroke-width="2"/>
+ <path d="M104 119 130 112 150 124 170 112 196 119 222 146 207 225 193 257 107 257 93 225 78 146Z" fill="url(#armorShell)" stroke="#a5f6ff" stroke-width="2.5"/>
+ <path d="M104 127 126 123 143 139 130 178 101 190 88 153Z M196 127 174 123 157 139 170 178 199 190 212 153Z" fill="url(#armorDark)" stroke="#4cb9ec"/>
+ <path d="M132 126 150 139 168 126 178 174 165 198 150 207 135 198 122 174Z" fill="#0a1d32" stroke="#61dfff" stroke-width="2"/>
+ <path d="M150 143 169 158 164 183 150 197 136 183 131 158Z" fill="url(#arcCore)" stroke="#d4ffff" stroke-width="2"/>
+ <circle cx="150" cy="170" r="8" fill="#fff" opacity=".95"/><circle cx="150" cy="170" r="18" fill="none" stroke="#55eaff" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M111 195 139 207 150 225 161 207 189 195 181 242 150 253 119 242Z" fill="url(#armorDark)" stroke="#55cfff" stroke-width="2"/>
+ <path d="M119 224 150 237 181 224 176 253 150 264 124 253Z" fill="#153b5a" stroke="#8beeff"/>
+ <!-- shoulders and arms -->
+ <path d="M78 133 105 119 119 145 108 187 91 205 67 191 59 165Z M222 133 195 119 181 145 192 187 209 205 233 191 241 165Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2.5"/>
+ <path d="M65 174 91 185 84 220 67 270 45 266 51 213Z M235 174 209 185 216 220 233 270 255 266 249 213Z" fill="url(#armorDark)" stroke="#51c9f2" stroke-width="2"/>
+ <path d="M47 268 68 271 77 302 68 330 43 327 34 300Z M253 268 232 271 223 302 232 330 257 327 266 300Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <path d="M43 331 68 334 72 386 60 408 39 402 32 365Z M257 331 232 334 228 386 240 408 261 402 268 365Z" fill="url(#armorDark)" stroke="#51c9f2" stroke-width="2"/>
+ <path d="M39 406 61 411 66 444 56 458 34 449 29 427Z M261 406 239 411 234 444 244 458 266 449 271 427Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <!-- palms -->
+ <path d="M34 451 56 460 59 492 48 510 27 498 22 475Z M266 451 244 460 241 492 252 510 273 498 278 475Z" fill="url(#armorDark)" stroke="#5adfff" stroke-width="2"/>
+ <circle cx="40" cy="482" r="7" fill="url(#arcCore)"/><circle cx="260" cy="482" r="7" fill="url(#arcCore)"/>
+ <!-- waist and legs -->
+ <path d="M119 250 181 250 193 281 180 312 150 321 120 312 107 281Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2.5"/>
+ <path d="M124 264 150 274 176 264 171 298 150 309 129 298Z" fill="url(#armorDark)" stroke="#55dfff"/>
+ <path d="M112 311 150 321 188 311 195 354 179 380 150 388 121 380 105 354Z" fill="url(#armorDark)" stroke="#55cfff" stroke-width="2"/>
+ <path d="M112 319 143 329 139 369 119 378 106 354Z M188 319 157 329 161 369 181 378 194 354Z" fill="url(#armorShell)" stroke="#75e7ff"/>
+ <path d="M121 381 150 390 179 381 184 423 171 445 150 451 129 445 116 423Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <path d="M129 395 150 403 171 395 166 435 150 442 134 435Z" fill="url(#armorDark)" stroke="#55dfff"/>
+ <path d="M119 444 150 451 181 444 188 489 177 520 150 528 123 520 112 489Z" fill="url(#armorDark)" stroke="#69dcff" stroke-width="2.5"/>
+ <path d="M124 458 145 463 141 506 128 514 118 489Z M176 458 155 463 159 506 172 514 182 489Z" fill="url(#armorShell)" stroke="#75e7ff"/>
+ <path d="M123 519 150 528 177 519 184 543 171 557 129 557 116 543Z" fill="#07182b" stroke="#61dfff" stroke-width="2"/>
+ <path d="M129 548 171 548" stroke="#b7faff" stroke-width="3" stroke-linecap="round"/>
+ <!-- panel seams -->
+ <g fill="none" stroke="#8deaff" stroke-width="1.3" opacity=".75"><path d="M83 151 99 163 91 183 M217 151 201 163 209 183 M109 205 126 217 119 239 M191 205 174 217 181 239 M117 345 132 355 126 373 M183 345 168 355 174 373 M126 470 141 478 M174 470 159 478"/></g>
+ <g fill="#b8faff"><circle cx="91" cy="145" r="2"/><circle cx="209" cy="145" r="2"/><circle cx="110" cy="280" r="2"/><circle cx="190" cy="280" r="2"/></g>
 </svg>
     <button class="health-point point-head" data-health="temp" aria-label="Vücut sıcaklığı"><i></i><span>ISI</span></button>
     <button class="health-point point-chest" data-health="heart" aria-label="Kalp ritmi"><i></i><span>KALP</span></button>
