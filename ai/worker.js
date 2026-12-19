@@ -53,7 +53,7 @@ async function askGemini(message, env, history = []) {
     .map(item => ({ role: item.role, text: item.text.slice(0, 2000) }));
   const conversation = safeHistory.map(item =>
     (item.role === "user" ? "Kullanıcı" : "NOVA") + ": " + item.text
-  ).join("\\n");
+  ).join("\n");
   const prompt = [
     "ZORUNLU DİL: Yalnızca Türkçe yanıt ver. Türkçe karakterleri doğru kullan.",
     "Sen NOVA adlı kişisel asistansın. Sakin, zeki, profesyonel ve doğal konuş. Gerektiğinde kısa yanıt ver.",
@@ -62,10 +62,10 @@ async function askGemini(message, env, history = []) {
     "Sağlık veya cihaz verisi uydurma. Sağlık konusunda tanı koyma.",
     "Kullanıcı mesaj taslağı isterse yalnızca taslak oluştur; gönderme.",
     "",
-    conversation ? "Önceki konuşma:\\n" + conversation : "",
+    conversation ? "Önceki konuşma:\n" + conversation : "",
     "Kullanıcının güncel mesajı:",
     message
-  ].filter(Boolean).join("\\n");
+  ].filter(Boolean).join("\n");
 
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
     method: "POST",
