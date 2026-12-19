@@ -906,6 +906,8 @@ function financeVoice(text){
 }
 renderFinance();
 
+function getNovaChatHistory(){try{const v=JSON.parse(sessionStorage.getItem('nova_chat_history')||'[]');return Array.isArray(v)?v.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.text==='string').slice(-10):[]}catch{return []}}
+function saveNovaChatHistory(v){try{sessionStorage.setItem('nova_chat_history',JSON.stringify(v.slice(-10)))}catch{}}
 async function respond(text){
  if(processing)return;
  processing=true;addMessage(text,'user');
@@ -913,10 +915,14 @@ async function respond(text){
   const financeReply=financeVoice(text);if(financeReply){addMessage(financeReply,'ai');speak(financeReply);return;}
   const localReply=novaLocalCommand(text);
   if(localReply){addMessage(localReply,'ai');speak(localReply);return;}
-  const jokeRequest=/\b(saka yap|bir saka anlat|beni guldur|espri yap)\b/.test(normalizeCommand(text));
-  const personality='ZORUNLU DİL KURALI: Yanıtının tamamını yalnızca Türkçe yaz. İngilizce veya başka bir dilde tek cümle kurma; kullanıcı başka dil istemedikçe yabancı dil kullanma. Kullanıcı yabancı dilde yazsa bile Türkçe yanıt ver. Türkçe karakterleri doğru kullan. NOVA kişiliği: Profesyonel, sakin, zeki, kısa ve doğal ol; gerektiğinde hafif JARVIS tarzı hitap kullan. Kendiliğinden şaka yapma. Fırlatma, cihaz imhası ve ev imhası ifadelerini yalnızca hayalî, zararsız sözlü simülasyon olarak ele al; hiçbir gerçek cihazı veya sistemi çalıştırdığını iddia etme. Sağlık verisi uydurma.\n';
-  const data=await api('/api/ask',{message:personality+(jokeRequest?'Kullanıcı açıkça şaka istedi. Kısa, zekice ve uygun bir Türkçe espri yap. ':'')+ 'Kullanıcının mesajı: '+text,provider:$('provider').value});
-  addMessage('['+data.provider+'] '+data.reply,'ai');speak(data.reply)
+  const jokeRequest=/\\b(saka yap|bir saka anlat|beni guldur|espri yap)\\b/.test(normalizeCommand(text));
+  const personality='ZORUNLU DİL KURALI: Yanıtının tamamını yalnızca Türkçe yaz. Türkçe karakterleri doğru kullan. NOVA kişiliği: Profesyonel, sakin, zeki ve doğal ol. Önceki konuşma bağlamını dikkate al. Gerçek cihazları kontrol ettiğini yalnızca entegrasyon doğrulanırsa söyle. Sağlık verisi uydurma.\\n';
+  const history=getNovaChatHistory();
+  const message=personality+(jokeRequest?'Kullanıcı açıkça şaka istedi. Kısa ve uygun bir Türkçe espri yap. ':'')+'Kullanıcının mesajı: '+text;
+  const data=await api('/api/ask',{message,history,provider:$('provider').value});
+  addMessage(data.reply,'ai');
+  saveNovaChatHistory([...history,{role:'user',text},{role:'assistant',text:data.reply}]);
+  speak(data.reply)
  }catch(err){const answer=err.message;addMessage(answer,'ai');speak(answer)}
  finally{processing=false}
 }
