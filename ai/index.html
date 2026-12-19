@@ -712,11 +712,22 @@ const extraDeviceTypes={
  kilit:{label:'Akıllı kapı kilidi',icon:'🔐',detail:'Akıllı kilit · Uyumlu kilit ve güvenli üretici entegrasyonu gerekir.'}
 };
 const HOUSE_KEY='nova_house_layout_v1';
-let addedHouseDevices=[];try{const saved=JSON.parse(localStorage.getItem(HOUSE_KEY)||'{}');addedHouseDevices=Array.isArray(saved.devices)?saved.devices:[]}catch{addedHouseDevices=[]}
+const HOUSE_BACKUP_KEY='nova_house_layout_backup_v1';
+function readHouseSave(key){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'?value:null}catch{return null}}
+const primaryHouseSave=readHouseSave(HOUSE_KEY),backupHouseSave=readHouseSave(HOUSE_BACKUP_KEY);
+let addedHouseDevices=Array.isArray(primaryHouseSave?.devices)?primaryHouseSave.devices:[];
+if(!addedHouseDevices.length&&Array.isArray(backupHouseSave?.devices)&&backupHouseSave.devices.length)addedHouseDevices=backupHouseSave.devices;
 function houseRoomName(room){return ({living:'Salon',bedroom:'Oda',hall:'Giriş / Hol',utility:'Mutfak'})[room?.classList.contains('living')?'living':room?.classList.contains('bedroom')?'bedroom':room?.classList.contains('hall')?'hall':'utility']||'Ev'}
 function saveHouseLayout(){
  const positions=[...document.querySelectorAll('#housePage .device-pin')].map(pin=>({name:pin.dataset.device,room:pin.parentElement.classList.contains('living')?'living':pin.parentElement.classList.contains('bedroom')?'bedroom':pin.parentElement.classList.contains('hall')?'hall':'utility',left:pin.style.left,top:pin.style.top,bottom:pin.style.bottom,right:pin.style.right,transform:pin.style.transform}));
- localStorage.setItem(HOUSE_KEY,JSON.stringify({devices:addedHouseDevices,positions}));
+ const existing=readHouseSave(HOUSE_KEY),backup=readHouseSave(HOUSE_BACKUP_KEY);
+ const preserved=Array.isArray(addedHouseDevices)?addedHouseDevices:[];
+ const older=(Array.isArray(existing?.devices)&&existing.devices.length?existing.devices:Array.isArray(backup?.devices)?backup.devices:[]);
+ const merged=[...preserved];
+ for(const device of older){if(device&& !merged.some(item=>item.name===device.name&&item.type===device.type))merged.push(device)}
+ addedHouseDevices=merged;
+ const snapshot=JSON.stringify({devices:addedHouseDevices,positions});
+ try{localStorage.setItem(HOUSE_KEY,snapshot);localStorage.setItem(HOUSE_BACKUP_KEY,snapshot)}catch(error){console.warn('NOVA ev planı yedeklenemedi',error)}
 }
 function renderAddedDevice(d){
  const room=$('housePage').querySelector('.'+d.room)||$('housePage').querySelector('.hall');
