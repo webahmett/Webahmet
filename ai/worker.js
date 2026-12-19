@@ -45,19 +45,27 @@ async function readJson(request) {
   catch { throw new Error("Geçersiz JSON isteği."); }
 }
 
-async function askGemini(message, env) {
+async function askGemini(message, env, history = []) {
   if (!env.GEMINI_API_KEY) throw new Error("Gemini API anahtarı Cloudflare Worker secret olarak eklenmemiş.");
   const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const safeHistory = (Array.isArray(history) ? history : []).slice(-10)
+    .filter(item => item && (item.role === "user" || item.role === "assistant") && typeof item.text === "string")
+    .map(item => ({ role: item.role, text: item.text.slice(0, 2000) }));
+  const conversation = safeHistory.map(item =>
+    (item.role === "user" ? "Kullanıcı" : "NOVA") + ": " + item.text
+  ).join("\\n");
   const prompt = [
     "ZORUNLU DİL: Yalnızca Türkçe yanıt ver. Türkçe karakterleri doğru kullan.",
     "Sen NOVA adlı kişisel asistansın. Sakin, zeki, profesyonel ve doğal konuş. Gerektiğinde kısa yanıt ver.",
+    "Önceki konuşma bağlamını dikkate al; kullanıcı aynı konuya devam ediyorsa tekrar baştan sorma.",
     "Gerçek cihazları, hesapları veya dış dünyayı kontrol ettiğini ancak ilgili entegrasyon gerçekten çalıştırılıp doğrulanmışsa söyle.",
     "Sağlık veya cihaz verisi uydurma. Sağlık konusunda tanı koyma.",
     "Kullanıcı mesaj taslağı isterse yalnızca taslak oluştur; gönderme.",
     "",
-    "Kullanıcı mesajı:",
+    conversation ? "Önceki konuşma:\\n" + conversation : "",
+    "Kullanıcının güncel mesajı:",
     message
-  ].join("\n");
+  ].filter(Boolean).join("\\n");
 
   const response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
     method: "POST",
@@ -140,14 +148,14 @@ export default {
       }
 
       if (url.pathname === "/api/chat") {
-        return json(request, await askGemini(message, env));
+        return json(request, await askGemini(message, env, body.history));
       }
 
       if (url.pathname === "/api/ask") {
         if (body.provider && body.provider !== "gemini") {
           return json(request, { error: "Bu bulut sürümünde yalnızca Gemini sağlayıcısı etkin." }, 400);
         }
-        return json(request, await askGemini(message, env));
+        return json(request, await askGemini(message, env, body.history));
       }
 
       if (url.pathname === "/api/search") {
