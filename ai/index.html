@@ -535,6 +535,8 @@ body:after{animation:starDrift 48s linear infinite!important}
 .house-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 13px;padding:10px 12px;border:1px solid #24577a;border-radius:14px;background:#071b2dcc}
 .house-add-label{font-size:10px;color:#9bcde8;letter-spacing:1px}.house-actions select{flex:1;min-width:150px;max-width:250px;padding:10px;border:1px solid #285b7d;border-radius:10px;background:#081d31;color:#eaf8ff;font-size:11px}.house-actions button{border:1px solid #248ac0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#087cff,#0a9bc5);color:white;font-size:11px;font-weight:750;cursor:pointer}.device-pin{touch-action:none;user-select:none}.device-pin.dragging{pointer-events:none;z-index:30}.device-pin.added-pin{font-size:19px}.device-pin.added-pin>span{line-height:1}.device-pin[style*="translate(-50%"]{z-index:7}.room{touch-action:pan-y}
 @media(max-width:620px){.house-actions{gap:7px}.house-actions select{max-width:none;flex:1 1 52%}.house-actions button{flex:1 1 100%}.device-pin{touch-action:none}}
+
+.device-delete{align-self:flex-start;margin-top:8px;border:1px solid #a94b61;border-radius:10px;background:#3a1725;color:#ffdce5;padding:9px 12px;font-size:10px;font-weight:750;cursor:pointer}.device-delete:hover{background:#572033;border-color:#ff7896}
 </style></head>
 <body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
 <header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
@@ -720,12 +722,6 @@ if(!addedHouseDevices.length&&Array.isArray(backupHouseSave?.devices)&&backupHou
 function houseRoomName(room){return ({living:'Salon',bedroom:'Oda',hall:'Giriş / Hol',utility:'Mutfak'})[room?.classList.contains('living')?'living':room?.classList.contains('bedroom')?'bedroom':room?.classList.contains('hall')?'hall':'utility']||'Ev'}
 function saveHouseLayout(){
  const positions=[...document.querySelectorAll('#housePage .device-pin')].map(pin=>({name:pin.dataset.device,room:pin.parentElement.classList.contains('living')?'living':pin.parentElement.classList.contains('bedroom')?'bedroom':pin.parentElement.classList.contains('hall')?'hall':'utility',left:pin.style.left,top:pin.style.top,bottom:pin.style.bottom,right:pin.style.right,transform:pin.style.transform}));
- const existing=readHouseSave(HOUSE_KEY),backup=readHouseSave(HOUSE_BACKUP_KEY);
- const preserved=Array.isArray(addedHouseDevices)?addedHouseDevices:[];
- const older=(Array.isArray(existing?.devices)&&existing.devices.length?existing.devices:Array.isArray(backup?.devices)?backup.devices:[]);
- const merged=[...preserved];
- for(const device of older){if(device&& !merged.some(item=>item.name===device.name&&item.type===device.type))merged.push(device)}
- addedHouseDevices=merged;
  const snapshot=JSON.stringify({devices:addedHouseDevices,positions});
  try{localStorage.setItem(HOUSE_KEY,snapshot);localStorage.setItem(HOUSE_BACKUP_KEY,snapshot)}catch(error){console.warn('NOVA ev planı yedeklenemedi',error)}
 }
@@ -755,7 +751,7 @@ $('housePage')?.addEventListener('click',e=>{
  if(el.classList.contains('device-pin')&&el.dataset.dragged==='1'){el.dataset.dragged='0';return}
  const name=el.dataset.device,extra=addedHouseDevices.find(x=>x.name===name),info=houseDeviceDetails[name]||{room:houseRoomName(el.closest('.room')),detail:extra?.detail||'Cihaz bağlantısı bekleniyor.'};
  document.querySelectorAll('#housePage [data-device]').forEach(item=>item.classList.toggle('active',item.dataset.device===name));
- const box=$('deviceInfo');if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=(info.detail||extra?.detail||'Cihaz bağlantısı bekleniyor.')+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);}
+ const box=$('deviceInfo');if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=(info.detail||extra?.detail||'Cihaz bağlantısı bekleniyor.')+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);if(extra){const del=document.createElement('button');del.type='button';del.className='device-delete';del.textContent='Cihazı sil';del.addEventListener('click',ev=>{ev.stopPropagation();if(!confirm('“'+name+'” cihazını ev planından silmek istiyor musun?'))return;addedHouseDevices=addedHouseDevices.filter(d=>!(d.name===name&&d.type===extra.type));document.querySelectorAll('#housePage [data-device]').forEach(node=>{if(node.dataset.device===name)node.remove()});saveHouseLayout();updateDeviceCount();box.replaceChildren();const msg=document.createElement('span');msg.textContent=name+' ev planından silindi.';box.append(msg)});box.append(del);}}
 });
 let activeDrag=null;
 const houseRoot=$('housePage');
